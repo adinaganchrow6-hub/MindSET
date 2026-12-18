@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class flashcards</title>
+<meta name="claude:search" content="A times tables practice site with teacher-made sets only, from the 2s to cumulative 2s through 12s. Students practise with flip cards, multiple choice, typed answers and quizzes, plus fluency games: a timed test, a matching race, falling meteors to blast and a maze with locked gates. Bright yellow header with white index-card style cards. Similar to a flashcard and quiz study app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121418);--ink:light-dark(#17181c,#f1f2f4);--soft:light-dark(#5b5f6b,#a9adb8);--band:#ffd23f;--bandink:#17181c;--card:light-dark(#ffffff,#1e2129);--line:light-dark(#e2e0d8,#343843);--zone:light-dark(#f4f6fb,#191c22);--rule:light-dark(#dfe8fb,#262b36);--blue:light-dark(#2357d9,#7aa2ff);--selbg:light-dark(#e7eeff,#1c2747);--red:light-dark(#d62839,#ff6b78);--ok:light-dark(#11804a,#4fd18b);--okbg:light-dark(#e3f6ea,#123323);--badbg:light-dark(#fde6e8,#3a1b20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:28px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.band{background:var(--band);color:var(--bandink);padding:40px 0 30px}
+.band h1{font-size:clamp(34px,6vw,52px)}
+.band p{margin:8px 0 0;font-size:18px;font-weight:600}
+.slim{padding-top:12px}
+.homelink{color:inherit;font-weight:800;text-decoration:none;display:inline-flex;min-height:44px;align-items:center;margin-bottom:6px}
+.homelink::before{content:"←";margin-right:6px}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.chk:focus-within,.choice:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.primary{background:var(--ink);color:var(--bg)}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.modes button{border-color:var(--bandink);background:transparent;color:var(--bandink);padding:8px 20px}
+.modes button[aria-pressed=true]{background:var(--bandink);color:var(--band)}
+.find{max-width:420px;margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:20px 0 16px}
+.set{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 20px;min-height:150px;box-shadow:0 6px 0 var(--line)}
+.set:hover{border-color:var(--ink)}
+.set h3{font-size:24px;padding-bottom:10px;border-bottom:2px solid var(--red)}
+.subj,.count,.note,.tip,.label{font-size:14px;color:var(--soft);font-weight:700}
+.count{margin-top:auto}
+.note{margin:0 0 40px}
+.stage{padding:30px 0 40px}
+.flip{display:block;width:100%;max-width:760px;margin:0 auto;height:clamp(260px,45vh,400px);border:0;padding:0;background:none;perspective:1400px}
+.in{position:relative;display:block;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.quick .in{transition:none}
+.face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card) repeating-linear-gradient(transparent 0 39px,var(--rule) 39px 40px);border:2px solid var(--line);border-radius:20px;box-shadow:0 10px 0 var(--line);font-family:Fredoka,sans-serif;font-weight:500;font-size:clamp(24px,4.4vw,40px);line-height:1.2;overflow:auto;overflow-wrap:anywhere}
+.face.back{transform:rotateY(180deg);font-family:Nunito,sans-serif;font-weight:700;font-size:clamp(19px,3vw,28px)}
+.hint{position:absolute;top:12px;left:18px;font:700 13px Nunito,sans-serif;color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:22px}
+.bar.left{justify-content:flex-start}
+.pos{font-weight:800;min-width:80px;text-align:center}
+.tip{text-align:center;margin-top:14px}
+.q{max-width:760px;margin:0 auto;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 8px 0 var(--line)}
+.q p{margin:10px 0}
+.prompt{font-family:Fredoka,sans-serif;font-weight:500;font-size:clamp(22px,3.6vw,32px);line-height:1.2;margin:6px 0 20px;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:8px}
+.opt{text-align:left;border-color:var(--line);font-weight:600;display:flex;gap:12px;align-items:center}
+.opt b{color:var(--soft)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--red);background:var(--badbg)}
+.dir{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 auto 18px;font-weight:700}
+.dir button{border-color:var(--line);padding:6px 14px}
+.dir button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.progress{height:12px;background:var(--zone);border-radius:9px;overflow:hidden;max-width:760px;margin:0 auto 16px}
+.progress i{display:block;height:100%;background:var(--blue);transition:width .3s}
+input[type=text],input[type=search],select{font:inherit;font-size:17px;min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%}
+.fb{margin-top:16px;padding:12px 16px;border-radius:12px;font-weight:700}
+.fb.good{background:var(--okbg);color:var(--ok)}
+.fb.bad{background:var(--badbg);color:var(--red)}
+.fb span{color:var(--ink);font-weight:600;display:block}
+.clock{font-family:Fredoka,sans-serif;font-size:40px;text-align:center;margin-bottom:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-width:900px;margin:0 auto}
+.tile{min-height:110px;border-color:var(--line);font-size:16px;overflow-wrap:anywhere;transition:opacity .25s,transform .25s}
+.tile.sel{border-color:var(--blue);background:var(--selbg)}
+.tile.gone{opacity:0;transform:scale(.8);pointer-events:none}
+.tile.no{animation:shake .35s;border-color:var(--red)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.center{text-align:center}
+.big{font-family:Fredoka,sans-serif;font-size:64px;line-height:1}
+fieldset{border:0;margin:0;padding:0}
+.types{margin-top:18px}
+.chk,.choice{display:flex;gap:10px;align-items:center;padding:10px 12px;border:2px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer;min-height:44px;font-weight:600}
+.chk input,.choice input{width:20px;height:20px;accent-color:var(--blue)}
+.tq{border-top:2px solid var(--line);padding:20px 0}
+.tq legend{font-weight:700;font-size:19px;margin-bottom:6px;padding:0}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--band);color:var(--bandink);font-size:15px;margin-right:8px}
+.tq.right .num{background:var(--ok);color:#fff}
+.tq.wrong .num{background:var(--red);color:#fff}
+.fix{color:var(--red);font-weight:700}
+.tq.right .fix{color:var(--ok)}
+.terms{list-style:none;padding:0;display:grid;gap:8px;margin:14px 0 48px}
+.terms li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;padding:14px 18px;background:var(--zone);border-radius:12px;overflow-wrap:anywhere}
+.foot{background:var(--band);color:var(--bandink);padding:22px 0;font-weight:600}
+.foot p{margin:0}
+@media(max-width:600px){.terms li{grid-template-columns:1fr;gap:2px}.band{padding-bottom:22px}}
+.modes{align-items:center}
+.grp{font-size:14px;font-weight:800;margin-right:2px}
+.grp+button{margin-left:0}
+.modes .sep{flex-basis:100%;height:0}
+.terms.compact{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.terms.compact li{display:flex;gap:6px;padding:10px 14px}
+.hud{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto 12px;font-weight:800;font-size:18px}
+.hud b{font-family:Fredoka,sans-serif;font-size:26px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.picks button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ansin{display:block;max-width:320px;margin:4px auto 0;text-align:center;font-size:28px!important;font-weight:800}
+.flash-bad{animation:shake .35s;border-color:var(--red)!important}
+.sky{position:relative;max-width:760px;margin:0 auto 14px;height:clamp(320px,55vh,480px);border-radius:20px;overflow:hidden;background:linear-gradient(#0d1b3d,#23366e);border-bottom:10px solid #6b4f2a}
+.rock{position:absolute;top:0;padding:12px 18px;border-radius:40% 55% 45% 50%;background:#8a8f9c;color:#111;font-family:Fredoka,sans-serif;font-size:22px;white-space:nowrap;box-shadow:inset -6px -6px 0 #6c707b;transition:opacity .3s}
+.rock.boom{background:var(--band);opacity:0}
+.rock.hit{background:var(--red);color:#fff;box-shadow:none}
+.star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;opacity:.6}
+.missed{columns:2 160px;padding-left:20px;text-align:left;max-width:500px;margin:10px auto}
+.mazebox{display:grid;grid-template-columns:minmax(0,560px) minmax(0,280px);gap:20px;justify-content:center;align-items:start}
+@media(max-width:820px){.mazebox{grid-template-columns:minmax(0,560px)}}
+.maze{display:grid;background:var(--card);border:4px solid var(--ink);border-radius:8px;touch-action:manipulation}
+.cell{aspect-ratio:1;border:0 solid var(--ink);display:grid;place-items:center;font-family:Fredoka,sans-serif;font-size:clamp(13px,2.6vw,20px);position:relative;cursor:pointer}
+.cell.t{border-top-width:3px}.cell.r{border-right-width:3px}.cell.b{border-bottom-width:3px}.cell.l{border-left-width:3px}
+.cell.gate{background:var(--band);color:var(--bandink)}
+.cell.gate::before{content:"?"}
+.cell.open{background:var(--okbg)}
+.cell.goal{background:var(--red);color:#fff}
+.cell.goal::before{content:"End"}
+.cell.me::after{content:"";position:absolute;width:62%;height:62%;border-radius:50%;background:var(--blue);border:3px solid var(--card);box-shadow:0 0 0 2px var(--blue)}
+.pad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,56px);gap:6px;justify-content:center;margin-top:14px}
+.pad button{padding:0;font-size:22px}
+.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><header class="band"><div class="wrap"><h1>Class flashcards</h1><p>Loading…</p></div></header></div>
+<script>
+{
+/* ===== SITE NAME ===== */
+const SITE = 'Class flashcards';
+const TAGLINE = 'Times tables practice, from the 2s all the way to the 12s.';
+
+/* ===== FLASHCARD SETS =====
+   Only the sets listed here exist. Students cannot add or change anything.
+   id: short name used in the link (letters, numbers, hyphens)
+   math: true = number answers (number keyboard, near-miss wrong choices)
+   lang (optional): voices for "Hear it" — [term language, definition language] */
+const SETS = [];
+
+/* Times tables, cumulative: 2s, then 2s–3s, 2s–4s … 2s–12s. Each table runs ×1 to ×12. */
+for (let n = 2; n <= 12; n++) {
+  const cards = [];
+  for (let a = 2; a <= n; a++) for (let b = 1; b <= 12; b++) cards.push([`${a} × ${b}`, String(a * b)]);
+  SETS.push({
+    id: n === 2 ? 'x2' : 'x2-' + n,
+    title: n === 2 ? '2 times tables' : n === 3 ? '2 and 3 times tables' : `2 to ${n} times tables`,
+    subject: n === 2 ? 'Times tables · the 2s' : `Times tables · 2s to ${n}s`,
+    math: true, cards
+  });
+}
+
+/* ===== helpers ===== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keys = n => [...Array(n).keys()];
+const shuffle = a => {a = a.slice(); for (let i = a.length - 1; i > 0; i--) {const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]];} return a;};
+const rnd = n => Math.random() * n | 0;
+const store = {
+  get(k, d) {try {const v = localStorage.getItem('fc-' + k); return v == null ? d : JSON.parse(v);} catch (e) {return d;}},
+  set(k, v) {try {localStorage.setItem('fc-' + k, JSON.stringify(v));} catch (e) {}}
+};
+const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05C7]/g, '').toLowerCase()
+  .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const ART = /^(the|a|an|to|el|la|los|las|un|una|le|les|der|die|das)\s+/;
+const lev = (a, b) => {let p = keys(b.length + 1); for (let i = 1; i <= a.length; i++) {const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c;} return p[b.length];};
+const forms = (s, split) => {const out = new Set(); (split ? [s, ...String(s).split(/[\/;,]| or /)] : [s]).forEach(x => {const v = norm(x); if (v) {out.add(v); out.add(v.replace(ART, ''));}}); return [...out].filter(Boolean);};
+const grade = (typed, ans) => {
+  const t = forms(typed, false), a = forms(ans, true);
+  if (!t.length) return 'no';
+  if (t.some(x => a.includes(x))) return 'yes';
+  if (/^\d+$/.test(norm(ans))) return 'no';
+  if (t.some(x => a.some(y => y.length >= 5 && lev(x, y) <= Math.max(1, Math.floor(y.length / 8))))) return 'close';
+  return 'no';
+};
+const canSay = 'speechSynthesis' in window;
+const say = (t, l) => {try {speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/×/g, ' times ')); if (l) u.lang = l; speechSynthesis.speak(u);} catch (e) {}};
+const mmss = s => {s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');};
+
+const app = $('#app');
+const S = {mode:'cards', dir:{learn:'def', write:'term', quiz:'def'}, sprint:1};
+let key = null, timers = [], stops = [], cur = null;
+const later = (f, ms) => timers.push(setTimeout(f, ms));
+const clear = () => {timers.forEach(clearTimeout); timers = []; stops.forEach(f => f()); stops = []; key = null; if (canSay) try {speechSynthesis.cancel();} catch (e) {}};
+document.addEventListener('keydown', e => {if (key && !e.target.matches('input,textarea,select')) key(e);});
+
+/* direction: 'def' = show term, answer definition; 'term' = show definition, answer term. Maths sets always ask the fact. */
+const dirOf = (set, D) => set.math ? 'def' : S.dir[D];
+const Q = (set, k, D) => set.cards[k][dirOf(set, D) === 'term' ? 1 : 0];
+const A = (set, k, D) => set.cards[k][dirOf(set, D) === 'term' ? 0 : 1];
+/* for typing games: [prompt, answer] */
+const gq = (set, k) => set.math ? set.cards[k] : [set.cards[k][1], set.cards[k][0]];
+const numAttr = set => set.math ? 'inputmode="numeric" pattern="[0-9]*"' : '';
+/* three wrong choices */
+const wrongs = (set, k, D) => {
+  const right = A(set, k, D); let pool;
+  if (set.math && dirOf(set, D) === 'def') {
+    const [a, b] = set.cards[k][0].split(' × ').map(Number), p = a * b;
+    pool = [p + a, p - a, p + b, p - b, p + 1, p - 1, p + 10, p - 10, a + b, (a + 1) * b, a * (b + 1)].filter(v => v > 0 && v !== p).map(String);
+  } else pool = keys(set.cards.length).filter(j => Q(set, j, D) !== Q(set, k, D)).map(j => A(set, j, D));
+  return shuffle([...new Set(pool)].filter(v => v !== right)).slice(0, 3);
+};
+const dirCtl = (set, D) => set.math ? '' : `<div class="dir" role="group" aria-label="Answer with"><span>Answer with</span>
+  <button type="button" data-d="def" aria-pressed="${S.dir[D] === 'def'}">Definition</button>
+  <button type="button" data-d="term" aria-pressed="${S.dir[D] === 'term'}">Term</button></div>`;
+const bindDir = (set, st, D) => st.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {S.dir[D] = b.dataset.d; mode(set);});
+const foot = () => `<footer class="foot"><div class="wrap"><p>${esc(SITE)} · Every set here is added by your teacher. No sign-in, no ads, no chat.</p></div></footer>`;
+const missedList = (set, ks) => {
+  const u = [...new Set(ks)];
+  return u.length ? `<p><b>Facts to practise:</b></p><ul class="missed">${u.map(k => `<li>${esc(gq(set, k)[0])} = <b>${esc(gq(set, k)[1])}</b></li>`).join('')}</ul>` : '';
+};
+
+/* ===== pages ===== */
+function home() {
+  clear(); cur = null; document.title = SITE;
+  app.innerHTML = `<header class="band"><div class="wrap"><h1>${esc(SITE)}</h1><p>${esc(TAGLINE)}</p></div></header>
+  <main class="wrap"><div class="find"><input id="q" type="search" placeholder="Find a set" aria-label="Find a set" autocomplete="off"></div>
+  <div class="grid" id="list"></div></main>${foot()}`;
+  const q = $('#q'), list = $('#list');
+  const draw = () => {
+    const t = norm(q.value);
+    const r = SETS.filter(s => !t || norm(s.title + ' ' + (s.subject || '')).includes(t));
+    list.innerHTML = r.map(s => `<a class="set" href="#${esc(s.id)}"><span class="subj">${esc(s.subject || '')}</span><h3>${esc(s.title)}</h3><span class="count">${s.cards.length} facts</span></a>`).join('') || '<p>No sets match that search.</p>';
+  };
+  q.oninput = draw; draw();
+}
+
+const MODES = [['cards','Cards'],['learn','Learn'],['write','Write'],['quiz','Quiz'],['timed','Timed test'],['match','Match'],['meteor','Meteors'],['maze','Maze']];
+function setPage(set) {
+  document.title = set.title + ' · ' + SITE;
+  const btn = ([k, l]) => `<button data-m="${k}">${l}</button>`;
+  app.innerHTML = `<header class="band slim"><div class="wrap"><a class="homelink" href="#">All sets</a><h1>${esc(set.title)}</h1>
+  <p>${set.cards.length} ${set.math ? 'facts' : 'cards'}${set.subject ? ' · ' + esc(set.subject) : ''}</p>
+  <nav class="modes" aria-label="Ways to practise"><span class="grp">Practise</span>${MODES.slice(0, 4).map(btn).join('')}<span class="sep"></span>
+  <span class="grp">Fluency games</span>${MODES.slice(4).map(btn).join('')}</nav></div></header>
+  <main class="wrap"><section id="stage" class="stage" aria-live="polite"></section>
+  <h2>All ${set.math ? 'facts' : 'cards'} in this set</h2>
+  <ol class="terms${set.math ? ' compact' : ''}">${set.cards.map(([t, d]) => set.math ? `<li><b>${esc(t)}</b><span>= ${esc(d)}</span></li>` : `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol></main>${foot()}`;
+  app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+    const h = set.id + (b.dataset.m === 'cards' ? '' : '--' + b.dataset.m);
+    if (location.hash.slice(1) === h) mode(set); else location.hash = h;
+  });
+  mode(set);
+}
+function mode(set) {
+  clear();
+  app.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === S.mode));
+  ({cards, learn, write, quiz, timed, match, meteor, maze})[S.mode](set, $('#stage'));
+}
+
+/* ===== Cards ===== */
+function cards(set, st) {
+  const n = set.cards.length; let order = keys(n), i = 0, on = false, swap = false;
+  const L = set.math ? ['Fact', 'Answer'] : ['Term', 'Definition'];
+  st.innerHTML = `<button class="flip" id="flip" aria-label="Flip card"><span class="in">
+    <span class="face front"><small class="hint" id="hf"></small><span id="f"></span></span>
+    <span class="face back"><small class="hint" id="hb"></small><span id="b"></span></span></span></button>
+  <div class="bar"><button id="prev" aria-label="Previous card">←</button><span id="pos" class="pos"></span><button id="next" aria-label="Next card">→</button></div>
+  <div class="bar"><button id="shuf">Shuffle</button><button id="swap" aria-pressed="false">${L[1]} first</button>${canSay ? '<button id="say">Hear it</button>' : ''}</div>
+  <p class="tip">Tap the card to flip it. Keyboard: space flips, arrow keys move.</p>`;
+  const flip = $('#flip');
+  const draw = () => {
+    const [t, d] = set.cards[order[i]];
+    $('#f').textContent = swap ? d : t; $('#b').textContent = swap ? t : d;
+    $('#hf').textContent = swap ? L[1] : L[0]; $('#hb').textContent = swap ? L[0] : L[1];
+    $('#pos').textContent = `${i + 1} / ${n}`;
+  };
+  const reset = () => {flip.classList.add('quick'); on = false; flip.classList.remove('on'); draw(); void flip.offsetWidth; flip.classList.remove('quick');};
+  const turn = () => {on = !on; flip.classList.toggle('on', on);};
+  const go = s => {i = (i + s + n) % n; reset();};
+  flip.onclick = turn;
+  $('#prev').onclick = () => go(-1); $('#next').onclick = () => go(1);
+  $('#shuf').onclick = () => {order = shuffle(order); i = 0; reset();};
+  $('#swap').onclick = e => {swap = !swap; e.currentTarget.setAttribute('aria-pressed', swap); reset();};
+  if (canSay) $('#say').onclick = () => {
+    const termShown = swap ? on : !on, [t, d] = set.cards[order[i]];
+    say(termShown ? t : d, set.lang && set.lang[termShown ? 0 : 1]);
+  };
+  key = e => {
+    if (e.key === 'ArrowRight') go(1);
+    else if (e.key === 'ArrowLeft') go(-1);
+    else if ((e.key === ' ' || e.key === 'ArrowUp' || e.key === 'ArrowDown') && e.target.tagName !== 'BUTTON') {e.preventDefault(); turn();}
+  };
+  draw();
+}
+
+/* ===== Learn (multiple choice, missed cards come back) ===== */
+function learn(set, st) {
+  const D = 'learn', n = set.cards.length;
+  if (n < 2) {st.innerHTML = '<div class="q">This set needs at least 2 cards for Learn.</div>'; return;}
+  let total, queue, done, miss;
+  const begin = list => {queue = shuffle(list); total = list.length; done = 0; miss = new Set(); ask();};
+  const ask = () => {
+    clear();
+    if (!queue.length) return end();
+    const k = queue[0], right = A(set, k, D);
+    const opts = shuffle([right, ...wrongs(set, k, D)]);
+    const lab = set.math ? ['Fact', 'Choose the answer'] : dirOf(set, D) === 'term' ? ['Definition', 'Choose the matching term'] : ['Term', 'Choose the matching definition'];
+    st.innerHTML = dirCtl(set, D) + `<div class="progress"><i style="width:${done / total * 100}%"></i></div>
+      <div class="q"><div class="label">${lab[0]}</div><div class="prompt">${esc(Q(set, k, D))}</div>
+      <div class="label">${lab[1]}</div>
+      <div class="opts">${opts.map((v, x) => `<button class="opt" data-x="${x}"><b>${x + 1}</b><span>${esc(v)}</span></button>`).join('')}</div>
+      <div id="fb"></div></div><p class="tip">${done} of ${total} learned · Keyboard: press 1–${opts.length} to answer.</p>`;
+    bindDir(set, st, D);
+    let locked = false;
+    const pick = x => {
+      if (locked) return; locked = true;
+      st.querySelectorAll('.opt').forEach(b => {const v = opts[+b.dataset.x]; if (v === right) b.classList.add('right'); else if (+b.dataset.x === x) b.classList.add('wrong');});
+      queue.shift();
+      if (opts[x] === right) {
+        done++; $('#fb').innerHTML = '<div class="fb good">Correct!</div>';
+        st.querySelector('.progress i').style.width = done / total * 100 + '%';
+        later(ask, 800);
+      } else {
+        miss.add(k); queue.splice(Math.min(3, queue.length), 0, k);
+        $('#fb').innerHTML = `<div class="fb bad">Not quite. The right answer is in green. This one will come back.</div><div class="bar"><button class="primary" id="cont">Continue</button></div>`;
+        $('#cont').onclick = ask; $('#cont').focus();
+      }
+    };
+    st.querySelectorAll('.opt').forEach(b => b.onclick = () => pick(+b.dataset.x));
+    key = e => {const x = +e.key; if (x >= 1 && x <= opts.length) pick(x - 1);};
+  };
+  const end = () => {
+    const m = [...miss];
+    st.innerHTML = `<div class="q center"><h2>Nice work!</h2><p>You got through all ${total}. ${m.length ? `${m.length} took more than one try.` : 'Every one right the first time!'}</p>
+      <div class="bar">${m.length ? '<button class="primary" id="tricky">Practise the tricky ones</button>' : ''}<button id="again">Start over</button></div></div>`;
+    if (m.length) $('#tricky').onclick = () => begin(m);
+    $('#again').onclick = () => begin(keys(n));
+  };
+  begin(keys(n));
+}
+
+/* ===== Write (type the answer) ===== */
+function write(set, st) {
+  const D = 'write', n = set.cards.length;
+  let total, queue, done, miss;
+  const begin = list => {queue = shuffle(list); total = list.length; done = 0; miss = new Set(); ask();};
+  const ask = () => {
+    clear();
+    if (!queue.length) return end();
+    const k = queue[0], ans = A(set, k, D);
+    const lab = set.math ? ['Fact', 'Type the answer'] : dirOf(set, D) === 'term' ? ['Definition', 'Type the term'] : ['Term', 'Type the definition'];
+    st.innerHTML = dirCtl(set, D) + `<div class="progress"><i style="width:${done / total * 100}%"></i></div>
+      <form class="q" id="wf"><div class="label">${lab[0]}</div><div class="prompt">${esc(Q(set, k, D))}</div>
+      <label class="label" for="ans">${lab[1]}</label><input id="ans" type="text" ${numAttr(set)} autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="bar left" id="btns"><button class="primary">Check</button><button type="button" id="idk">I don't know</button></div><div id="fb"></div></form>
+      <p class="tip">${done} of ${total} correct${set.math ? '' : ' · Capitals and accents don\'t count.'}</p>`;
+    bindDir(set, st, D);
+    const inp = $('#ans'); inp.focus();
+    let answered = false;
+    const show = (r, typed) => {
+      answered = true; inp.disabled = true; queue.shift();
+      const btns = $('#btns');
+      if (r === 'yes') {done++; $('#fb').innerHTML = '<div class="fb good">Correct!</div>'; later(ask, 700); btns.innerHTML = ''; return;}
+      if (r === 'close') {
+        done++; $('#fb').innerHTML = `<div class="fb good">Close enough! Check the spelling:<span>${esc(ans)}</span></div>`;
+        btns.innerHTML = '<button type="button" class="primary" id="cont">Continue</button>';
+        $('#cont').onclick = ask; $('#cont').focus(); return;
+      }
+      miss.add(k);
+      $('#fb').innerHTML = `<div class="fb bad">The answer is:<span>${esc(set.math ? Q(set, k, D) + ' = ' + ans : ans)}</span>${typed ? `<span>You wrote: ${esc(typed)}</span>` : ''}</div>`;
+      btns.innerHTML = `<button type="button" class="primary" id="cont">Continue</button>${typed && !set.math ? '<button type="button" id="ok">I was right</button>' : ''}`;
+      $('#cont').onclick = () => {queue.splice(Math.min(3, queue.length), 0, k); ask();};
+      if (typed && !set.math) $('#ok').onclick = () => {miss.delete(k); done++; ask();};
+      $('#cont').focus();
+    };
+    $('#wf').onsubmit = e => {e.preventDefault(); if (answered) return; const v = inp.value.trim(); if (!v) {inp.focus(); return;} show(grade(v, ans), v);};
+    $('#idk').onclick = () => show('no', '');
+  };
+  const end = () => {
+    const m = [...miss];
+    st.innerHTML = `<div class="q center"><h2>All done!</h2><p>You answered all ${total}. ${m.length ? `${m.length} needed another try.` : 'No mistakes at all!'}</p>
+      <div class="bar">${m.length ? '<button class="primary" id="tricky">Practise the tricky ones</button>' : ''}<button id="again">Start over</button></div></div>`;
+    if (m.length) $('#tricky').onclick = () => begin(m);
+    $('#again').onclick = () => begin(keys(n));
+  };
+  begin(keys(n));
+}
+
+/* ===== Quiz ===== */
+function quiz(set, st) {
+  const D = 'quiz', n = set.cards.length;
+  const counts = [5, 10, 20, 30, 50].filter(x => x < n).concat(n), def = Math.min(20, n);
+  const wrLabel = set.math ? 'Written (type the answer)' : 'Written (type the term)';
+  st.innerHTML = dirCtl(set, D) + `<form class="q" id="setup"><h2>Make a practice quiz</h2>
+    <p><label class="label" for="cnt">Number of questions</label><select id="cnt">${counts.map(x => `<option value="${x}"${x === def ? ' selected' : ''}>${x === n ? `All ${n}` : x}</option>`).join('')}</select></p>
+    <fieldset class="types"><legend class="label">Question types</legend>
+    ${[['mc', 'Multiple choice'], ['tf', 'True or false'], ['wr', wrLabel]].map(([k, l]) => `<label class="chk"><input type="checkbox" id="t-${k}"${n >= 2 || k === 'wr' ? ' checked' : ' disabled'}> ${l}</label>`).join('')}</fieldset>
+    <div id="err"></div><div class="bar left"><button class="primary">Start quiz</button></div></form>`;
+  bindDir(set, st, D);
+  $('#setup').onsubmit = e => {
+    e.preventDefault();
+    const types = ['mc', 'tf', 'wr'].filter(k => $('#t-' + k).checked);
+    if (!types.length) {$('#err').innerHTML = '<div class="fb bad">Pick at least one question type.</div>'; return;}
+    run(+$('#cnt').value, types);
+  };
+  const run = (cnt, types) => {
+    const qs = shuffle(shuffle(keys(n)).slice(0, cnt).map((k, i) => {
+      const ty = types[i % types.length], q = {k, ty};
+      if (ty === 'mc') q.opts = shuffle([A(set, k, D), ...wrongs(set, k, D)]);
+      if (ty === 'tf') {const w = wrongs(set, k, D); q.shown = Math.random() < .5 || !w.length ? A(set, k, D) : w[0];}
+      return q;
+    }));
+    const body = (q, i) => {
+      const {k, ty} = q;
+      if (ty === 'mc') return `<legend><span class="num">${i + 1}</span>${esc(Q(set, k, D))}${set.math ? ' = ?' : ''}</legend>
+        ${q.opts.map(v => `<label class="choice"><input type="radio" name="a${i}" value="${esc(v)}"> ${esc(v)}</label>`).join('')}`;
+      if (ty === 'tf') return `<legend><span class="num">${i + 1}</span>True or false?</legend><p><b>${esc(Q(set, k, D))}</b> ${set.math ? '=' : '—'} ${esc(q.shown)}</p>
+        <label class="choice"><input type="radio" name="a${i}" value="1"> True</label><label class="choice"><input type="radio" name="a${i}" value="0"> False</label>`;
+      return `<legend><span class="num">${i + 1}</span>${esc(gq(set, k)[0])}${set.math ? ' = ?' : ''}</legend><label class="label" for="w${i}">${set.math ? 'Type the answer' : 'Type the term'}</label>
+        <input type="text" id="w${i}" ${numAttr(set)} autocomplete="off" autocapitalize="off" spellcheck="false">`;
+    };
+    st.innerHTML = `<div id="score"></div><form class="q" id="tf"><h2>Practice quiz</h2><p class="label">${qs.length} questions · answer them all, then check.</p>
+      ${qs.map((q, i) => `<fieldset class="tq" id="q${i}">${body(q, i)}</fieldset>`).join('')}
+      <div class="bar" id="tbtn"><button class="primary">Check my answers</button></div></form>`;
+    $('#tf').onsubmit = e => {
+      e.preventDefault();
+      let right = 0;
+      qs.forEach((q, i) => {
+        const fs = $('#q' + i), {k, ty} = q, ans = A(set, k, D); let ok = false, fix = '';
+        if (ty === 'mc') {const c = fs.querySelector('input:checked'); ok = !!c && c.value === ans; fix = ans;}
+        else if (ty === 'tf') {const c = fs.querySelector('input:checked'), truth = q.shown === ans; ok = !!c && (c.value === '1') === truth; fix = truth ? 'True' : `False — the answer is ${ans}`;}
+        else {ok = grade($('#w' + i).value, gq(set, k)[1]) !== 'no'; fix = gq(set, k)[1];}
+        if (ok) right++;
+        fs.classList.add(ok ? 'right' : 'wrong'); fs.disabled = true;
+        fs.insertAdjacentHTML('beforeend', `<p class="fix">${ok ? 'Correct' : 'Answer: ' + esc(fix)}</p>`);
+      });
+      const pct = Math.round(right / qs.length * 100);
+      const msg = pct === 100 ? 'Perfect score!' : pct >= 80 ? 'Great job!' : pct >= 60 ? 'Good effort. Look over the ones in red.' : 'Keep practising. Try Learn mode, then quiz again.';
+      $('#score').innerHTML = `<div class="q center" style="margin-bottom:20px"><div class="big">${right} / ${qs.length}</div><p><b>${pct}%</b> · ${msg}</p><div class="bar"><button class="primary" id="new">Take a new quiz</button></div></div>`;
+      $('#tbtn').innerHTML = '<button type="button" id="new2">Take a new quiz</button>';
+      $('#new').onclick = $('#new2').onclick = () => mode(set);
+      $('#score').scrollIntoView({behavior: 'smooth', block: 'start'});
+    };
+  };
+}
+
+/* ===== Timed test (fluency sprint) ===== */
+function timed(set, st) {
+  const n = set.cards.length, LENS = [1, 2, 3, 5];
+  const bestKey = () => `sprint-${set.id}-${S.sprint}`;
+  const intro = () => {
+    clear();
+    const best = store.get(bestKey(), null);
+    st.innerHTML = `<div class="q center"><h2>Timed test</h2><p>Answer as many as you can before time runs out. Correct answers move on by themselves. Press Enter to skip one you don't know.</p>
+      <div class="label">How long?</div><div class="picks">${LENS.map(m => `<button data-len="${m}" aria-pressed="${S.sprint === m}">${m} minute${m > 1 ? 's' : ''}</button>`).join('')}</div>
+      <p>${best ? `Your best for ${S.sprint} minute${S.sprint > 1 ? 's' : ''}: <b>${best} correct</b>` : 'No score yet for this length.'}</p>
+      <div class="bar"><button class="primary" id="go">Start the clock</button></div></div>`;
+    st.querySelectorAll('[data-len]').forEach(b => b.onclick = () => {S.sprint = +b.dataset.len; intro();});
+    $('#go').onclick = play;
+  };
+  const play = () => {
+    clear();
+    let deck = [], k, right = 0, tries = 0; const missed = [];
+    const t0 = performance.now(), len = S.sprint * 60;
+    st.innerHTML = `<div class="hud"><span>Time <b id="clk">${mmss(len)}</b></span><span>Correct <b id="sc">0</b></span></div>
+      <form class="q center" id="sf"><div class="prompt" id="pr" style="font-size:clamp(40px,8vw,64px)"></div>
+      <label class="label" for="sa">Your answer</label><input id="sa" class="ansin" type="text" ${numAttr(set)} autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="bar"><button type="button" id="skip">Skip</button><button type="button" id="quit">Stop</button></div></form>`;
+    const inp = $('#sa'), pr = $('#pr');
+    const next = () => {if (!deck.length) deck = shuffle(keys(n)); k = deck.pop(); pr.textContent = gq(set, k)[0] + (set.math ? ' =' : ''); inp.value = ''; inp.focus();};
+    const bad = () => {missed.push(k); tries++; inp.classList.remove('flash-bad'); void inp.offsetWidth; inp.classList.add('flash-bad'); next();};
+    inp.oninput = () => {if (grade(inp.value, gq(set, k)[1]) === 'yes') {right++; tries++; $('#sc').textContent = right; next();}};
+    $('#sf').onsubmit = e => {e.preventDefault(); bad();};
+    $('#skip').onclick = bad;
+    $('#quit').onclick = () => finish(true);
+    const tick = setInterval(() => {const left = len - (performance.now() - t0) / 1000; $('#clk').textContent = mmss(left); if (left <= 0) finish(false);}, 200);
+    timers.push(tick);
+    const finish = stopped => {
+      clear();
+      const best = store.get(bestKey(), 0), rec = !stopped && right > best;
+      if (rec) store.set(bestKey(), right);
+      const acc = tries ? Math.round(right / tries * 100) : 0;
+      st.innerHTML = `<div class="q center"><h2>${stopped ? 'Stopped' : rec ? 'New best score!' : 'Time!'}</h2><div class="big">${right}</div><p>correct in ${S.sprint} minute${S.sprint > 1 ? 's' : ''}${right && !stopped ? ` · about ${Math.round(right / S.sprint)} per minute` : ''} · ${acc}% accuracy</p>
+        ${!rec && best ? `<p>Your best: ${best}</p>` : ''}${missedList(set, missed)}
+        <div class="bar"><button class="primary" id="again">Try again</button><button id="back">Change time</button></div></div>`;
+      $('#again').onclick = play; $('#back').onclick = intro; $('#again').focus();
+    };
+    next();
+  };
+  intro();
+}
+
+/* ===== Match (timed game) ===== */
+function match(set, st) {
+  const n = set.cards.length, fmt = t => t.toFixed(1) + ' seconds';
+  const intro = () => {
+    clear();
+    const best = store.get('best-' + set.id, null);
+    st.innerHTML = `<div class="q center"><h2>Match game</h2><p>Match each ${set.math ? 'fact with its answer' : 'term with its definition'} as fast as you can. A wrong match adds 1 second.</p>
+      ${best ? `<p>Your best time: <b>${fmt(best)}</b></p>` : ''}<div class="bar"><button class="primary" id="go">Start game</button></div></div>`;
+    $('#go').onclick = play;
+  };
+  const play = () => {
+    clear();
+    /* pick 6 cards with different answers so every pair is clear */
+    const pick = [], seen = new Set();
+    for (const k of shuffle(keys(n))) {if (pick.length < 6 && !seen.has(set.cards[k][1])) {seen.add(set.cards[k][1]); pick.push(k);}}
+    const tiles = shuffle(pick.flatMap(k => [[k, 0], [k, 1]]));
+    let left = pick.length, sel = null, pen = 0; const t0 = performance.now();
+    st.innerHTML = `<div class="clock" id="clock">0.0</div><div class="tiles">${tiles.map(([k, s], x) => `<button class="tile" data-x="${x}">${esc(set.cards[k][s])}</button>`).join('')}</div>`;
+    const clock = $('#clock'), T = () => (performance.now() - t0) / 1000 + pen;
+    timers.push(setInterval(() => clock.textContent = T().toFixed(1), 100));
+    st.querySelectorAll('.tile').forEach(b => b.onclick = () => {
+      const x = +b.dataset.x;
+      if (sel === null) {sel = x; b.classList.add('sel'); return;}
+      if (sel === x) {b.classList.remove('sel'); sel = null; return;}
+      const a = st.querySelector(`[data-x="${sel}"]`), [ka, sa] = tiles[sel], [kb, sb] = tiles[x];
+      sel = null; a.classList.remove('sel');
+      if (ka === kb && sa !== sb) {a.classList.add('gone'); b.classList.add('gone'); if (--left === 0) finish(T());}
+      else {pen += 1; [a, b].forEach(el => {el.classList.remove('no'); void el.offsetWidth; el.classList.add('no');});}
+    });
+  };
+  const finish = t => {
+    clear();
+    const best = store.get('best-' + set.id, null), rec = !best || t < best;
+    if (rec) store.set('best-' + set.id, t);
+    st.innerHTML = `<div class="q center"><h2>${rec ? 'New best time!' : 'Finished!'}</h2><div class="big">${t.toFixed(1)}s</div>
+      ${!rec ? `<p>Your best: ${fmt(best)}</p>` : ''}<div class="bar"><button class="primary" id="go">Play again</button></div></div>`;
+    $('#go').onclick = play; $('#go').focus();
+  };
+  if (n < 2) {st.innerHTML = '<div class="q">This set needs at least 2 cards for Match.</div>'; return;}
+  intro();
+}
+
+/* ===== Meteors (falling facts) ===== */
+function meteor(set, st) {
+  const n = set.cards.length;
+  const intro = () => {
+    clear();
+    const best = store.get('meteor-' + set.id, null);
+    st.innerHTML = `<div class="q center"><h2>Meteors</h2><p>Facts fall from the sky. Type the answer to blast each one before it hits the ground. You have 3 lives, and the meteors speed up as you go.</p>
+      ${best ? `<p>Your best: <b>${best} meteors</b></p>` : ''}<div class="bar"><button class="primary" id="go">Start game</button></div></div>`;
+    $('#go').onclick = play;
+  };
+  const play = () => {
+    clear();
+    st.innerHTML = `<div class="hud"><span>Score <b id="sc">0</b></span><span>Lives <b id="lv">3</b></span></div>
+      <div class="sky" id="sky">${keys(40).map(() => `<i class="star" style="left:${rnd(100)}%;top:${rnd(90)}%"></i>`).join('')}</div>
+      <form id="mf" class="center"><label class="label" for="ma">Type an answer</label><input id="ma" class="ansin" type="text" ${numAttr(set)} autocomplete="off" autocapitalize="off" spellcheck="false"></form>`;
+    const sky = $('#sky'), inp = $('#ma');
+    let items = [], score = 0, lives = 3, last = performance.now(), wait = 0, alive = true, raf, deck = [];
+    const missed = [];
+    const spawn = () => {
+      if (!deck.length) deck = shuffle(keys(n));
+      const k = deck.pop(), [p, a] = gq(set, k), el = document.createElement('div');
+      el.className = 'rock'; el.textContent = p; el.style.left = (4 + rnd(68)) + '%';
+      sky.appendChild(el);
+      items.push({el, k, a, y: -50, speed: Math.min(28 + score * 2.2, 110)});
+    };
+    const drop = (it, cls) => {items = items.filter(x => x !== it); it.el.classList.add(cls); setTimeout(() => it.el.remove(), cls === 'hit' ? 900 : 300);};
+    const frame = t => {
+      if (!alive) return;
+      const dt = Math.min(.1, (t - last) / 1000); last = t; wait -= dt;
+      if (wait <= 0 && items.length < 5) {spawn(); wait = Math.max(1.6, 4 - score * .1);}
+      const floor = sky.clientHeight - 56;
+      for (const it of items.slice()) {
+        it.y += it.speed * dt; it.el.style.transform = `translateY(${it.y}px)`;
+        if (it.y > floor) {
+          it.el.textContent = `${gq(set, it.k)[0]} = ${it.a}`; missed.push(it.k); drop(it, 'hit');
+          $('#lv').textContent = --lives;
+          if (lives <= 0) return end();
+        }
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    inp.oninput = () => {
+      const it = items.filter(x => grade(inp.value, x.a) === 'yes').sort((p, q) => q.y - p.y)[0];
+      if (it) {drop(it, 'boom'); $('#sc').textContent = ++score; inp.value = '';}
+    };
+    $('#mf').onsubmit = e => {e.preventDefault(); inp.value = '';};
+    stops.push(() => {alive = false; cancelAnimationFrame(raf);});
+    const end = () => {
+      clear();
+      const best = store.get('meteor-' + set.id, 0), rec = score > best;
+      if (rec) store.set('meteor-' + set.id, score);
+      st.innerHTML = `<div class="q center"><h2>${rec ? 'New best score!' : 'Game over'}</h2><div class="big">${score}</div><p>meteors blasted</p>
+        ${!rec && best ? `<p>Your best: ${best}</p>` : ''}${missedList(set, missed)}<div class="bar"><button class="primary" id="go">Play again</button></div></div>`;
+      $('#go').onclick = play; $('#go').focus();
+    };
+    inp.focus(); raf = requestAnimationFrame(frame);
+  };
+  intro();
+}
+
+/* ===== Maze (answer to unlock gates) ===== */
+function maze(set, st) {
+  const n = set.cards.length, C = 9, R = 7, G = 6;
+  const intro = () => {
+    clear();
+    const best = store.get('maze-' + set.id, null);
+    st.innerHTML = `<div class="q center"><h2>Maze</h2><p>Find your way from the top corner to the red End square. Yellow gates are locked: answer the fact to open them. Wrong answers add 5 seconds.</p>
+      ${best ? `<p>Your best time: <b>${best.toFixed(1)} seconds</b></p>` : ''}<div class="bar"><button class="primary" id="go">Start maze</button></div></div>`;
+    $('#go').onclick = play;
+  };
+  const build = () => {
+    const W = keys(C * R).map(() => ({t: 1, r: 1, b: 1, l: 1})), seen = new Set([0]), stack = [0];
+    const nb = i => {const x = i % C, y = i / C | 0; return [[x, y - 1, 't', 'b'], [x + 1, y, 'r', 'l'], [x, y + 1, 'b', 't'], [x - 1, y, 'l', 'r']].filter(([a, b]) => a >= 0 && b >= 0 && a < C && b < R).map(([a, b, w, o]) => [b * C + a, w, o]);};
+    while (stack.length) {
+      const i = stack[stack.length - 1], opts = nb(i).filter(([j]) => !seen.has(j));
+      if (!opts.length) {stack.pop(); continue;}
+      const [j, w, o] = opts[rnd(opts.length)]; W[i][w] = 0; W[j][o] = 0; seen.add(j); stack.push(j);
+    }
+    const par = {0: -1}, q = [0];
+    while (q.length) {const i = q.shift(); for (const [j, w] of nb(i)) if (!W[i][w] && !(j in par)) {par[j] = i; q.push(j);}}
+    const path = []; for (let i = C * R - 1; i !== -1; i = par[i]) path.unshift(i);
+    const gates = new Set(keys(G).map(g => path[Math.round((g + 1) * (path.length - 1) / (G + 1))]));
+    gates.delete(0); gates.delete(C * R - 1);
+    return {W, nb, gates};
+  };
+  const play = () => {
+    clear();
+    const {W, nb, gates} = build(), open = new Set();
+    let pos = 0, pen = 0, asking = null, qk = null, deck = []; const t0 = performance.now(), missed = [];
+    st.innerHTML = `<div class="hud"><span>Time <b id="clk">0.0</b></span><span>Gates open <b id="go2">0 / ${gates.size}</b></span></div>
+      <div class="mazebox"><div><div class="maze" id="mz" style="grid-template-columns:repeat(${C},minmax(0,1fr))">${W.map((w, i) => `<div class="cell${w.t ? ' t' : ''}${w.r ? ' r' : ''}${w.b ? ' b' : ''}${w.l ? ' l' : ''}" data-i="${i}"></div>`).join('')}</div>
+      <div class="pad"><button class="u" data-dir="0,-1" aria-label="Up">↑</button><button class="l" data-dir="-1,0" aria-label="Left">←</button><button class="d" data-dir="0,1" aria-label="Down">↓</button><button class="r" data-dir="1,0" aria-label="Right">→</button></div></div>
+      <div id="gatebox"><div class="q"><p><b>How to play</b></p><p>Move with the arrow buttons, your keyboard's arrow keys, or by tapping the square next to you.</p></div></div></div>`;
+    const cells = [...st.querySelectorAll('.cell')];
+    const paint = () => cells.forEach((c, i) => {
+      c.classList.toggle('me', i === pos); c.classList.toggle('goal', i === C * R - 1);
+      c.classList.toggle('gate', gates.has(i) && !open.has(i)); c.classList.toggle('open', open.has(i));
+    });
+    const T = () => (performance.now() - t0) / 1000 + pen;
+    timers.push(setInterval(() => $('#clk').textContent = T().toFixed(1), 100));
+    const box = $('#gatebox');
+    const ask = (j, note) => {
+      asking = j; if (!deck.length) deck = shuffle(keys(n)); qk = deck.pop();
+      const [p] = gq(set, qk);
+      box.innerHTML = `<form class="q" id="gf"><div class="label">Locked gate</div><div class="prompt">${esc(p)}${set.math ? ' = ?' : ''}</div>
+        ${note ? `<div class="fb bad" style="margin:0 0 12px">${esc(note)}</div>` : ''}
+        <label class="label" for="ga">Your answer</label><input id="ga" type="text" ${numAttr(set)} autocomplete="off" autocapitalize="off" spellcheck="false">
+        <div class="bar left"><button class="primary">Unlock</button><button type="button" id="gx">Go back</button></div></form>`;
+      const gi = $('#ga'); gi.focus();
+      $('#gf').onsubmit = e => {
+        e.preventDefault(); if (!gi.value.trim()) return;
+        const [fp, fa] = gq(set, qk);
+        if (grade(gi.value, fa) !== 'no') {open.add(j); $('#go2').textContent = `${open.size} / ${gates.size}`; box.innerHTML = '<div class="q"><div class="fb good" style="margin:0">Gate open!</div></div>'; asking = null; step(j);}
+        else {pen += 5; missed.push(qk); ask(j, `Not quite: ${fp} = ${fa}. Try this one.`);}
+      };
+      $('#gx').onclick = () => {asking = null; box.innerHTML = ''; paint();};
+    };
+    const step = j => {pos = j; paint(); if (pos === C * R - 1) finish();};
+    const move = (dx, dy) => {
+      if (asking !== null) return;
+      const x = pos % C + dx, y = (pos / C | 0) + dy;
+      const hit = nb(pos).find(([j]) => j === y * C + x);
+      if (!hit || W[pos][hit[1]]) return;
+      const j = hit[0];
+      if (gates.has(j) && !open.has(j)) ask(j); else step(j);
+    };
+    st.querySelectorAll('[data-dir]').forEach(b => b.onclick = () => {const [dx, dy] = b.dataset.dir.split(',').map(Number); move(dx, dy);});
+    cells.forEach((c, i) => c.onclick = () => {const dx = i % C - pos % C, dy = (i / C | 0) - (pos / C | 0); if (Math.abs(dx) + Math.abs(dy) === 1) move(dx, dy);});
+    const K = {ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0]};
+    key = e => {if (K[e.key]) {e.preventDefault(); move(...K[e.key]);}};
+    const finish = () => {
+      const t = T(); clear();
+      const best = store.get('maze-' + set.id, null), rec = !best || t < best;
+      if (rec) store.set('maze-' + set.id, t);
+      st.innerHTML = `<div class="q center"><h2>${rec ? 'New best time!' : 'You escaped!'}</h2><div class="big">${t.toFixed(1)}s</div>
+        ${!rec ? `<p>Your best: ${best.toFixed(1)} seconds</p>` : ''}${missedList(set, missed)}<div class="bar"><button class="primary" id="go">New maze</button></div></div>`;
+      $('#go').onclick = play; $('#go').focus();
+    };
+    paint();
+  };
+  intro();
+}
+
+/* ===== routing: #set-id or #set-id--mode ===== */
+function route() {
+  const [id, m] = location.hash.slice(1).split('--');
+  const set = SETS.find(s => s.id === id);
+  if (!set) {home(); window.scrollTo(0, 0); return;}
+  S.mode = MODES.some(x => x[0] === m) ? m : 'cards';
+  if (cur !== set) {cur = set; setPage(set); window.scrollTo(0, 0);} else mode(set);
+}
+addEventListener('hashchange', route);
+const start = d => {if (d && d.dir) Object.assign(S.dir, d.dir); if (d && d.sprint) S.sprint = d.sprint; route();};
+window.claude?.hot?.snapshot?.(() => ({dir: S.dir, sprint: S.sprint}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
