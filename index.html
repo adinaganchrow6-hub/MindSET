@@ -122,6 +122,88 @@ fieldset{border:0;margin:0;padding:0}
 .pad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,56px);gap:6px;justify-content:center;margin-top:14px}
 .pad button{padding:0;font-size:22px}
 .pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none}
+.btnlink.dark{background:var(--bandink);color:var(--band);border-color:var(--bandink);font-size:19px;padding:10px 24px}
+.btnlink.ghost{background:transparent;color:var(--bandink);border-color:var(--bandink)}
+.foot a{color:inherit;font-weight:800}
+.q.wide{max-width:1000px}
+.modegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:6px 0 14px}
+.modecard{display:flex;flex-direction:column;gap:4px;padding:16px;border:2px solid var(--line);border-radius:14px;cursor:pointer;position:relative}
+.modecard input{position:absolute;opacity:0}
+.modecard b{font-family:Fredoka,sans-serif;font-size:21px;font-weight:600}
+.modecard span{font-size:15px;color:var(--soft)}
+.modecard:has(input:checked){border-color:var(--ink);background:var(--band);color:var(--bandink)}
+.modecard:has(input:checked) span{color:var(--bandink)}
+.modecard:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.joinbox{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:center;align-items:flex-end;background:var(--band);color:var(--bandink);border-radius:20px;padding:24px;margin-bottom:20px;text-align:center}
+.joinbox .label{color:var(--bandink)}
+.joinurl{font-family:Fredoka,sans-serif;font-size:clamp(20px,3vw,30px);overflow-wrap:anywhere}
+.code{font-family:Fredoka,sans-serif;font-size:clamp(52px,10vw,96px);line-height:1;letter-spacing:.04em}
+.hud .ctl{display:flex;gap:8px;flex-wrap:wrap}
+.hud .small,.small{font-size:15px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:1000px;margin:10px auto}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 14px;border-radius:99px;background:var(--zone);border:2px solid var(--line);font-weight:800;font-size:18px}
+.chip[data-team=red]{border-color:#e5383b}.chip[data-team=blue]{border-color:#2357d9}
+.chip button{min-height:36px;min-width:36px;padding:0;border:0;background:none;font-size:20px;color:var(--soft)}
+.manage{max-width:1000px;margin:20px auto 0}.manage summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.lead{max-width:1000px;margin:0 auto;display:grid;gap:8px}
+.lrow{display:grid;grid-template-columns:36px minmax(0,160px) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:20px}
+.rk{font-family:Fredoka,sans-serif;font-size:22px;text-align:center}
+.nm{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbar{height:28px;background:var(--zone);border-radius:8px;overflow:hidden}
+.lbar i{display:block;height:100%;border-radius:8px;transition:width .5s}
+.lrow b{font-family:Fredoka,sans-serif;font-size:22px;min-width:70px;text-align:right}
+.digbox{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;max-width:1100px;margin:0 auto}
+.feed{background:var(--zone);border-radius:16px;padding:16px}.feed p{margin:8px 0;font-weight:700}
+@media(max-width:760px){.digbox{grid-template-columns:1fr}.lrow{grid-template-columns:28px minmax(0,110px) minmax(0,1fr) auto;font-size:17px}}
+.towers{display:flex;gap:10px;align-items:flex-end;justify-content:center;height:clamp(280px,50vh,460px);max-width:1100px;margin:0 auto;border-bottom:6px solid var(--ink);padding:0 8px}
+.tw{flex:1 1 0;max-width:90px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;position:relative}
+.tw b{font-family:Fredoka,sans-serif;font-size:20px}
+.stack{width:100%;display:flex;flex-direction:column-reverse;gap:2px;min-height:2px}
+.stack i{height:var(--bh);border-radius:4px;background:hsl(var(--h,40) 80% 55%)}
+.stack i:nth-child(3n+1){--h:45}.stack i:nth-child(3n+2){--h:200}.stack i:nth-child(3n){--h:350}
+.tw span{position:absolute;bottom:-34px;font-weight:800;font-size:14px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;color:var(--c)}
+.towers+p,.towers{margin-bottom:40px}
+.tug{max-width:1000px;margin:0 auto}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tm{padding:14px 18px;border-radius:14px;font-weight:800;font-size:19px}
+.tm b{font-family:Fredoka,sans-serif;font-size:40px;display:block;line-height:1}
+.tm.red{background:#e5383b;color:#fff}.tm.blue{background:#2357d9;color:#fff;text-align:right}
+p.tm{background:none!important;color:var(--ink)!important;font-size:15px}
+.rope{position:relative;height:90px;margin:24px 0 8px}
+.rope .line{position:absolute;top:40px;height:10px;width:50%;background:repeating-linear-gradient(90deg,#b07a3c 0 14px,#8a5a26 14px 20px);border-radius:5px}
+.rope .l{left:0}.rope .r{right:0}
+.rope .mid{position:absolute;left:50%;top:0;bottom:0;border-left:4px dashed var(--soft)}
+.rope .knot{position:absolute;top:22px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:var(--band);border:5px solid var(--ink);transition:left .4s}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;max-width:640px;margin:20px auto}
+.pod{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pn{font-family:Fredoka,sans-serif;font-size:clamp(18px,3vw,26px);overflow-wrap:anywhere}.ps{font-weight:700;color:var(--soft)}
+.pb{width:100%;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-size:44px;border-radius:12px 12px 0 0;color:var(--bandink)}
+.p1 .pb{height:180px;background:var(--band)}.p2 .pb{height:130px;background:#c9ced8}.p3 .pb{height:95px;background:#e0a96d}
+.rest{columns:3 180px;text-align:left;font-weight:700}
+.big2{font-family:Fredoka,sans-serif;font-size:44px}.redt{color:#e5383b}.bluet{color:var(--blue)}
+.teamtag{padding:2px 12px;border-radius:99px;color:#fff;background:var(--soft)}.teamtag.red{background:#e5383b}.teamtag.blue{background:#2357d9}
+.live-q{font-size:clamp(40px,9vw,72px)!important;margin:10px 0 24px}
+.lopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin:0 auto}
+.lopt{min-height:clamp(90px,16vh,140px);font-family:Fredoka,sans-serif;font-size:clamp(24px,5vw,40px);border:0;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.25);overflow-wrap:anywhere}
+.lopt.c0{background:#e5383b}.lopt.c1{background:#2357d9}.lopt.c2{background:#ffd23f;color:#17181c}.lopt.c3{background:#1f9d55}
+.lopt:disabled{opacity:.35}.lopt.isright{opacity:1;outline:6px solid var(--ok)}.lopt.iswrong{opacity:1;outline:6px solid var(--ink)}
+.chests{display:flex;justify-content:center;gap:clamp(12px,4vw,40px);margin:10px 0 20px;flex-wrap:wrap}
+.chest{width:clamp(90px,24vw,150px);height:clamp(80px,20vw,120px);border:0;background:none;padding:0;position:relative}
+.chest .box{position:absolute;left:0;right:0;bottom:0;height:62%;background:#a0622d;border:5px solid #5c3511;border-radius:0 0 12px 12px}
+.chest .box::after{content:"";position:absolute;left:50%;top:-6px;width:22px;height:26px;margin-left:-11px;background:var(--band);border:3px solid #5c3511;border-radius:4px}
+.chest .lid{position:absolute;left:0;right:0;top:0;height:40%;background:#b8733a;border:5px solid #5c3511;border-radius:40px 40px 0 0;transform-origin:10% 100%;transition:transform .3s}
+.chest:hover .lid{transform:rotate(-8deg)}.chest.opened .lid{transform:rotate(-35deg)}
+.chest.opened .box{box-shadow:0 -14px 22px var(--band)}
+.swipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;max-width:760px;margin:0 auto}
+.swipes button{display:flex;flex-direction:column;font-size:19px}.swipes span{font-weight:600;font-size:14px;color:var(--soft)}
+.sec{font-size:26px;margin:30px 0 4px}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 18px;margin:28px 0 48px}
+.folder{position:relative;display:flex;flex-direction:column;gap:6px;min-height:150px;padding:22px 20px 18px;border-radius:4px 16px 16px 16px;background:var(--fc);color:#fff;text-decoration:none;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.folder .tab{position:absolute;left:0;top:-14px;width:44%;height:16px;background:var(--fc);border-radius:10px 10px 0 0}
+.folder h3{font-size:30px}.folder span{font-weight:600}.folder b{margin-top:auto;font-size:15px}
+.folder:hover{filter:brightness(1.08)}
+#results .grid{margin-top:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -131,13 +213,22 @@ fieldset{border:0;margin:0;padding:0}
 {
 /* ===== SITE NAME ===== */
 const SITE = 'Class flashcards';
-const TAGLINE = 'Times tables practice, from the 2s all the way to the 12s.';
+const TAGLINE = 'Pick a subject, then practise with flashcards, games and quizzes.';
 
 /* ===== FLASHCARD SETS =====
    Only the sets listed here exist. Students cannot add or change anything.
    id: short name used in the link (letters, numbers, hyphens)
    math: true = number answers (number keyboard, near-miss wrong choices)
    lang (optional): voices for "Hear it" — [term language, definition language] */
+/* ===== FOLDERS (subjects) =====
+   Each set says which folder it lives in, and optionally a group inside that folder.
+   Folders with no sets yet stay hidden. */
+const FOLDERS = [
+  {id:'math', title:'Math', blurb:'Times tables and more', color:'#2357d9'},
+  {id:'ela', title:'ELA', blurb:'Reading, spelling and vocabulary', color:'#d62839'},
+  {id:'science', title:'Science', blurb:'Science vocabulary and facts', color:'#11804a'},
+  {id:'social-studies', title:'Social studies', blurb:'History, maps and more', color:'#b5651d'}
+];
 const SETS = [];
 
 /* Times tables, cumulative: 2s, then 2s–3s, 2s–4s … 2s–12s. Each table runs ×1 to ×12. */
@@ -148,6 +239,7 @@ for (let n = 2; n <= 12; n++) {
     id: n === 2 ? 'x2' : 'x2-' + n,
     title: n === 2 ? '2 times tables' : n === 3 ? '2 and 3 times tables' : `2 to ${n} times tables`,
     subject: n === 2 ? 'Times tables · the 2s' : `Times tables · 2s to ${n}s`,
+    folder: 'math', group: 'Times tables',
     math: true, cards
   });
 }
@@ -206,35 +298,59 @@ const dirCtl = (set, D) => set.math ? '' : `<div class="dir" role="group" aria-l
   <button type="button" data-d="def" aria-pressed="${S.dir[D] === 'def'}">Definition</button>
   <button type="button" data-d="term" aria-pressed="${S.dir[D] === 'term'}">Term</button></div>`;
 const bindDir = (set, st, D) => st.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {S.dir[D] = b.dataset.d; mode(set);});
-const foot = () => `<footer class="foot"><div class="wrap"><p>${esc(SITE)} · Every set here is added by your teacher. No sign-in, no ads, no chat.</p></div></footer>`;
+const foot = () => `<footer class="foot"><div class="wrap"><p>${esc(SITE)} · Every set here is added by your teacher. No sign-in, no ads, no chat. <a href="#host">Teachers: host a live game</a></p></div></footer>`;
 const missedList = (set, ks) => {
   const u = [...new Set(ks)];
   return u.length ? `<p><b>Facts to practise:</b></p><ul class="missed">${u.map(k => `<li>${esc(gq(set, k)[0])} = <b>${esc(gq(set, k)[1])}</b></li>`).join('')}</ul>` : '';
 };
 
 /* ===== pages ===== */
-function home() {
-  clear(); cur = null; document.title = SITE;
-  app.innerHTML = `<header class="band"><div class="wrap"><h1>${esc(SITE)}</h1><p>${esc(TAGLINE)}</p></div></header>
-  <main class="wrap"><div class="find"><input id="q" type="search" placeholder="Find a set" aria-label="Find a set" autocomplete="off"></div>
-  <div class="grid" id="list"></div></main>${foot()}`;
-  const q = $('#q'), list = $('#list');
+const folderOf = s => FOLDERS.find(f => f.id === s.folder) || {id: 'other', title: 'More sets', color: '#5b5f6b'};
+const usedFolders = () => [...FOLDERS, {id: 'other', title: 'More sets', blurb: 'Other practice sets', color: '#5b5f6b'}].filter(f => SETS.some(s => folderOf(s).id === f.id));
+const setCard = s => `<a class="set" href="#${esc(s.id)}"><span class="subj">${esc(folderOf(s).title)}${s.group ? ' · ' + esc(s.group) : ''}</span><h3>${esc(s.title)}</h3><span class="count">${s.cards.length} ${s.math ? 'facts' : 'cards'}</span></a>`;
+const searchText = s => norm([s.title, s.subject, s.group, folderOf(s).title, ...s.cards.slice(0, 200).flat()].join(' '));
+/* search box: shows matching sets from every folder */
+const searchUI = (box, after) => {
+  const q = $('#q'), res = $('#results');
+  let base = '';
   const draw = () => {
     const t = norm(q.value);
-    const r = SETS.filter(s => !t || norm(s.title + ' ' + (s.subject || '')).includes(t));
-    list.innerHTML = r.map(s => `<a class="set" href="#${esc(s.id)}"><span class="subj">${esc(s.subject || '')}</span><h3>${esc(s.title)}</h3><span class="count">${s.cards.length} facts</span></a>`).join('') || '<p>No sets match that search.</p>';
+    if (!t) {res.innerHTML = ''; res.hidden = true; box.hidden = false; return;}
+    const words = t.split(' ');
+    const r = SETS.filter(s => {const x = searchText(s); return words.every(w => x.includes(w));});
+    box.hidden = true; res.hidden = false;
+    res.innerHTML = `<p class="label">${r.length} set${r.length === 1 ? '' : 's'} found</p><div class="grid">${r.map(setCard).join('')}</div>${r.length ? '' : '<p>No sets match that search. Try a different word.</p>'}`;
   };
   q.oninput = draw; draw();
+};
+const findBox = ph => `<div class="find"><input id="q" type="search" placeholder="${ph}" aria-label="Search sets" autocomplete="off"></div><div id="results" hidden></div>`;
+function home() {
+  clear(); cur = null; document.title = SITE;
+  const fs = usedFolders();
+  app.innerHTML = `<header class="band"><div class="wrap"><h1>${esc(SITE)}</h1><p>${esc(TAGLINE)}</p><div class="bar left"><a class="btnlink dark" href="#join">Join a live game</a></div></div></header>
+  <main class="wrap">${findBox('Search all sets, like “7 times” or “spelling”')}
+  <div id="main"><h2 class="sec">Subjects</h2><div class="folders">${fs.map(f => {const n = SETS.filter(s => folderOf(s).id === f.id).length; return `<a class="folder" href="#f-${f.id}" style="--fc:${f.color}"><span class="tab"></span><h3>${esc(f.title)}</h3><span>${esc(f.blurb || '')}</span><b>${n} set${n === 1 ? '' : 's'}</b></a>`;}).join('')}</div></div></main>${foot()}`;
+  searchUI($('#main'));
+}
+function folderPage(fid) {
+  clear(); cur = null;
+  const f = usedFolders().find(x => x.id === fid);
+  if (!f) {location.hash = ''; return;}
+  document.title = f.title + ' · ' + SITE;
+  const sets = SETS.filter(s => folderOf(s).id === f.id), groups = [...new Set(sets.map(s => s.group || ''))];
+  app.innerHTML = `<header class="band slim" style="--band:${f.color};--bandink:#fff"><div class="wrap"><a class="homelink" href="#">All subjects</a><h1>${esc(f.title)}</h1><p>${sets.length} set${sets.length === 1 ? '' : 's'}${f.blurb ? ' · ' + esc(f.blurb) : ''}</p></div></header>
+  <main class="wrap">${findBox('Search all sets')}<div id="main">${groups.map(g => `${g ? `<h2 class="sec">${esc(g)}</h2>` : ''}<div class="grid">${sets.filter(s => (s.group || '') === g).map(setCard).join('')}</div>`).join('')}</div></main>${foot()}`;
+  searchUI($('#main'));
 }
 
 const MODES = [['cards','Cards'],['learn','Learn'],['write','Write'],['quiz','Quiz'],['timed','Timed test'],['match','Match'],['meteor','Meteors'],['maze','Maze']];
 function setPage(set) {
   document.title = set.title + ' · ' + SITE;
   const btn = ([k, l]) => `<button data-m="${k}">${l}</button>`;
-  app.innerHTML = `<header class="band slim"><div class="wrap"><a class="homelink" href="#">All sets</a><h1>${esc(set.title)}</h1>
+  app.innerHTML = `<header class="band slim"><div class="wrap"><a class="homelink" href="#f-${folderOf(set).id}">${esc(folderOf(set).title)}${set.group ? ' · ' + esc(set.group) : ''}</a><h1>${esc(set.title)}</h1>
   <p>${set.cards.length} ${set.math ? 'facts' : 'cards'}${set.subject ? ' · ' + esc(set.subject) : ''}</p>
   <nav class="modes" aria-label="Ways to practise"><span class="grp">Practise</span>${MODES.slice(0, 4).map(btn).join('')}<span class="sep"></span>
-  <span class="grp">Fluency games</span>${MODES.slice(4).map(btn).join('')}</nav></div></header>
+  <span class="grp">Fluency games</span>${MODES.slice(4).map(btn).join('')}<span class="sep"></span><span class="grp">Play together</span><a class="btnlink ghost" href="#host--${esc(set.id)}">Host a live game</a><a class="btnlink ghost" href="#join">Join a live game</a></nav></div></header>
   <main class="wrap"><section id="stage" class="stage" aria-live="polite"></section>
   <h2>All ${set.math ? 'facts' : 'cards'} in this set</h2>
   <ol class="terms${set.math ? ' compact' : ''}">${set.cards.map(([t, d]) => set.math ? `<li><b>${esc(t)}</b><span>= ${esc(d)}</span></li>` : `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol></main>${foot()}`;
@@ -668,9 +784,408 @@ function maze(set, st) {
   intro();
 }
 
-/* ===== routing: #set-id or #set-id--mode ===== */
+/* ===== LIVE CLASS GAMES =====
+   Needs a free Firebase Realtime Database. Paste your project's web settings below. */
+const FIREBASE = {
+  apiKey: '',
+  authDomain: '',
+  databaseURL: '',
+  projectId: '',
+  appId: ''
+};
+const FB_VER = '10.12.2';
+const LIVE = {
+  race:  {name: 'Race to the top', blurb: 'Fast, correct answers earn points. Highest score wins.', unit: 'points'},
+  dig:   {name: 'Treasure dig', blurb: 'Every right answer opens a treasure chest. Most coins wins.', unit: 'coins'},
+  tug:   {name: 'Team tug of war', blurb: 'Two teams. Every right answer pulls the rope toward your side.', unit: 'pulls'},
+  tower: {name: 'Tower builder', blurb: 'Each right answer adds a block; a wrong one knocks one off. Tallest tower wins.', unit: 'blocks'}
+};
+const liveReady = () => !!window.LIVE_MOCK || !!FIREBASE.databaseURL;
+let LV = {offs: [], ivs: []};
+const liveStop = () => {LV.offs.forEach(f => f()); LV.ivs.forEach(clearInterval); LV = {offs: [], ivs: []};};
+const sess = {
+  get() {try {return JSON.parse(sessionStorage.getItem('fc-live')) || null;} catch (e) {return null;}},
+  set(v) {try {v ? sessionStorage.setItem('fc-live', JSON.stringify(v)) : sessionStorage.removeItem('fc-live');} catch (e) {}}
+};
+const hostOf = code => (store.get('hosting', []) || []).includes(code);
+const addHost = code => store.set('hosting', [code, ...(store.get('hosting', []) || []).filter(c => c !== code)].slice(0, 20));
+const fmtN = n => Number(n || 0).toLocaleString('en-US');
+const siteURL = () => location.href.split('#')[0];
+const joinURL = () => siteURL().replace(/^https?:\/\//, '').replace(/index\.html$/, '') + '#join';
+const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const hue = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+
+/* name check: first names only, no unkind words */
+const BAD_PART = ['fuck','fuk','shit','bitch','cunt','dick','pussy','cock','penis','vagina','nigg','fag','slut','whore','porn','sex','boob','butt','poop','damn','dumb','stupid','idiot','loser','nazi','retard','crap','bastard','bollock','wank','twat','piss','tits','asshole','jackass','dumbass','smelly','ugly','fatso','weiner','wiener','hitler','suck'];
+const BAD_WORD = ['ass','hell','kill','hate','fart','rape','die','poo','pee','fat','gay','sexy','balls','nut','nuts','sus'];
+const nameProblem = raw => {
+  const n = raw.trim().replace(/\s+/g, ' ');
+  if (n.length < 2) return 'Type your first name.';
+  if (n.length > 12) return 'Use 12 letters or fewer.';
+  if (!/^[\p{L}][\p{L} '\-]*$/u.test(n)) return 'Use letters only.';
+  const low = n.toLowerCase(), squashed = low.replace(/[^a-z]/g, ''), single = squashed.replace(/(.)\1+/g, '$1');
+  const words = low.split(/[\s'\-]+/);
+  if (BAD_PART.some(b => squashed.includes(b) || single.includes(b)) || words.some(w => BAD_WORD.includes(w) || BAD_WORD.includes(w.replace(/(.)\1+/g, '$1'))))
+    return 'Please use your real first name.';
+  return '';
+};
+const cleanName = raw => raw.trim().replace(/\s+/g, ' ').replace(/(^|\s)\p{L}/gu, c => c.toUpperCase());
+
+/* connection: Firebase, or a same-browser stand-in for testing */
+let netP = null;
+const loadScript = src => new Promise((ok, no) => {const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('load')); document.head.appendChild(s);});
+const mockNet = () => {
+  const K = 'fc-mockdb', parts = p => p.split('/').filter(Boolean);
+  const read = () => {try {return JSON.parse(localStorage.getItem(K)) || {};} catch (e) {return {};}};
+  const getAt = (db, p) => parts(p).reduce((o, k) => o == null ? undefined : o[k], db);
+  const setAt = (db, p, v) => {const ks = parts(p); let o = db; ks.slice(0, -1).forEach(k => {if (typeof o[k] !== 'object' || o[k] === null) o[k] = {}; o = o[k];}); if (v == null) delete o[ks[ks.length - 1]]; else o[ks[ks.length - 1]] = v;};
+  const subs = new Set();
+  const fire = () => {const db = read(); subs.forEach(s => {const v = JSON.stringify(getAt(db, s.p) ?? null); if (v !== s.last) {s.last = v; s.cb(JSON.parse(v));}});};
+  const write = db => {localStorage.setItem(K, JSON.stringify(db)); setTimeout(fire);};
+  addEventListener('storage', e => {if (e.key === K) fire();});
+  const mod = f => {const db = read(); f(db); write(db);};
+  return {
+    now: () => Date.now(),
+    get: async p => getAt(read(), p) ?? null,
+    set: async (p, v) => mod(db => setAt(db, p, v)),
+    update: async (p, o) => mod(db => {for (const k in o) setAt(db, p + '/' + k, o[k]);}),
+    remove: async p => mod(db => setAt(db, p, null)),
+    push: async (p, v) => mod(db => setAt(db, p + '/' + Date.now().toString(36) + rnd(1e6), v)),
+    tx: async (p, fn) => mod(db => setAt(db, p, fn(getAt(db, p) ?? null))),
+    listen: (p, cb) => {const s = {p, cb, last: JSON.stringify(getAt(read(), p) ?? null)}; subs.add(s); const v = s.last; setTimeout(() => cb(JSON.parse(v))); return () => subs.delete(s);}
+  };
+};
+const getNet = () => netP || (netP = (async () => {
+  if (window.LIVE_MOCK) return mockNet();
+  const base = `https://www.gstatic.com/firebasejs/${FB_VER}/`;
+  await loadScript(base + 'firebase-app-compat.js');
+  await loadScript(base + 'firebase-database-compat.js');
+  if (!firebase.apps.length) firebase.initializeApp(FIREBASE);
+  const d = firebase.database(); let off = 0;
+  d.ref('.info/serverTimeOffset').on('value', s => off = s.val() || 0);
+  return {
+    now: () => Date.now() + off,
+    get: async p => (await d.ref(p).get()).val(),
+    set: (p, v) => d.ref(p).set(v),
+    update: (p, o) => d.ref(p).update(o),
+    remove: p => d.ref(p).remove(),
+    push: (p, v) => d.ref(p).push(v),
+    tx: (p, fn) => d.ref(p).transaction(c => fn(c)),
+    listen: (p, cb) => {const r = d.ref(p), h = s => cb(s.val()); r.on('value', h); return () => r.off('value', h);}
+  };
+})().catch(e => {netP = null; throw e;}));
+
+const livePage = (title, sub, back = 'All sets') => {
+  app.innerHTML = `<header class="band slim"><div class="wrap"><a class="homelink" href="#">${back}</a><h1 id="lt">${esc(title)}</h1><p id="ls">${sub}</p></div></header>
+  <main class="wrap"><div id="live" class="stage"></div></main>${foot()}`;
+  return $('#live');
+};
+const notReady = box => {box.innerHTML = `<div class="q"><h2>Live games aren't switched on yet</h2><p>Your teacher needs to finish a one-time setup before the class can play together. Everything else on this site works now.</p><div class="bar left"><a class="btnlink" href="#">Back to practice sets</a></div></div>`;};
+const netFail = box => {box.innerHTML = `<div class="q"><h2>Can't connect right now</h2><p>Check your internet connection, then try again.</p><div class="bar left"><button class="primary" id="retry">Try again</button></div></div>`; $('#retry').onclick = route;};
+const ranked = g => Object.entries(g.players || {}).map(([id, p]) => ({id, ...p, score: p.score || 0})).sort((a, b) => b.score - a.score || (a.joined || 0) - (b.joined || 0));
+const teamTotals = g => {const t = {red: 0, blue: 0, rn: 0, bn: 0}; Object.values(g.players || {}).forEach(p => {if (p.team === 'red') {t.red += p.score || 0; t.rn++;} if (p.team === 'blue') {t.blue += p.score || 0; t.bn++;}}); t.goal = Math.max(12, Math.round(8 * Math.max(1, (t.rn + t.bn) / 2))); return t;};
+
+/* ----- Host: set up a game ----- */
+async function hostSetup(pre) {
+  const box = livePage('Host a live game', 'Students join on their own devices and play together. Put this screen on your board.');
+  if (!liveReady()) return notReady(box);
+  const preSet = SETS.some(s => s.id === pre) ? pre : SETS[0].id;
+  box.innerHTML = `<form class="q wide" id="hs">
+    <p><label class="label" for="hset">Questions from</label><select id="hset">${usedFolders().map(f => `<optgroup label="${esc(f.title)}">${SETS.filter(s => folderOf(s).id === f.id).map(s => `<option value="${esc(s.id)}"${s.id === preSet ? ' selected' : ''}>${esc(s.title)}</option>`).join('')}</optgroup>`).join('')}</select></p>
+    <fieldset><legend class="label">Game</legend><div class="modegrid">${Object.entries(LIVE).map(([k, m], i) => `<label class="modecard m-${k}"><input type="radio" name="hm" value="${k}"${i === 0 ? ' checked' : ''}><b>${m.name}</b><span>${m.blurb}</span></label>`).join('')}</div></fieldset>
+    <p><label class="label" for="hmin">Game length</label><select id="hmin">${[3, 5, 8, 10].map(m => `<option value="${m}"${m === 5 ? ' selected' : ''}>${m} minutes</option>`).join('')}</select></p>
+    <label class="chk"><input type="checkbox" id="hsw" checked> Treasure dig: let students swipe coins from classmates</label>
+    <div id="err"></div><div class="bar left"><button class="primary" id="mk">Create game</button></div></form>`;
+  $('#hs').onsubmit = async e => {
+    e.preventDefault(); $('#mk').disabled = true;
+    try {
+      const net = await getNet(); let code;
+      for (let i = 0; i < 10; i++) {code = String(100000 + rnd(900000)); if (!(await net.get('games/' + code))) break;}
+      await net.set('games/' + code, {v: 1, set: $('#hset').value, mode: st_mode(), mins: +$('#hmin').value, swipe: $('#hsw').checked, state: 'lobby', created: net.now()});
+      addHost(code); location.hash = 'live-' + code;
+    } catch (err) {$('#err').innerHTML = '<div class="fb bad">Could not create the game. Check the internet connection and try again.</div>'; $('#mk').disabled = false;}
+  };
+  const st_mode = () => (box.querySelector('input[name=hm]:checked') || {}).value || 'race';
+}
+
+/* ----- Host: run a game ----- */
+async function hostGame(code) {
+  const box = livePage('Live game', 'Connecting…', 'Leave game');
+  if (!liveReady()) return notReady(box);
+  if (!hostOf(code)) {box.innerHTML = `<div class="q"><h2>This screen is for the teacher who made the game</h2><p>To play, join with the code instead.</p><div class="bar left"><a class="btnlink" href="#join-${code}">Join game ${code}</a></div></div>`; return;}
+  let net; try {net = await getNet();} catch (e) {return netFail(box);}
+  const P = 'games/' + code;
+  let g = null, shown = '', pending = false;
+  const set = () => SETS.find(s => s.id === g.set) || SETS[0];
+  const draw = () => {
+    pending = false;
+    if (!g) {$('#lt').textContent = 'Game closed'; $('#ls').textContent = ''; box.innerHTML = `<div class="q"><h2>This game is closed</h2><div class="bar left"><a class="btnlink" href="#host">Host a new game</a></div></div>`; return;}
+    const m = LIVE[g.mode] || LIVE.race;
+    $('#lt').textContent = m.name; $('#ls').textContent = set().title + ' · code ' + code;
+    if (shown !== g.state) {shown = g.state; layout();}
+    board();
+  };
+  const sched = () => {if (!pending) {pending = true; requestAnimationFrame(draw);}};
+  const layout = () => {
+    if (g.state === 'lobby') {
+      box.innerHTML = `<div class="joinbox"><div><div class="label">Students go to</div><div class="joinurl">${esc(joinURL())}</div></div>
+        <div><div class="label">Game code</div><div class="code">${code.slice(0, 3)} ${code.slice(3)}</div></div></div>
+        <div class="hud"><span>Players <b id="pc">0</b></span><span class="ctl"><button id="lock"></button><button class="primary" id="start">Start game</button></span></div>
+        <div class="chips" id="chips"></div><p class="tip">Click × to remove a player. Names are checked for unkind words.</p>
+        <div class="bar"><button id="close">Cancel game</button></div>`;
+      $('#start').onclick = start; $('#close').onclick = closeGame;
+      $('#lock').onclick = () => net.update(P, {locked: !g.locked});
+    } else if (g.state === 'play') {
+      box.innerHTML = `<div class="hud"><span>Time left <b id="tl">–</b></span><span class="small">Join at ${esc(joinURL())} · code <b>${code}</b></span><span class="ctl"><button id="lock"></button><button id="stop">End game now</button></span></div>
+        <div id="board"></div><details class="manage"><summary>Manage players</summary><div class="chips" id="chips"></div></details>`;
+      $('#stop').onclick = () => finish(); $('#lock').onclick = () => net.update(P, {locked: !g.locked});
+    } else {
+      box.innerHTML = `<div id="board"></div><div class="bar"><button class="primary" id="again">Play again</button><a class="btnlink" href="#host--${esc(g.set)}">New game</a><button id="close">Close game</button></div>`;
+      $('#again').onclick = again; $('#close').onclick = closeGame;
+    }
+  };
+  const chips = () => {
+    const el = $('#chips'); if (!el) return;
+    const ps = ranked(g).sort((a, b) => (a.joined || 0) - (b.joined || 0));
+    el.innerHTML = ps.map(p => `<span class="chip"${p.team ? ` data-team="${p.team}"` : ''}>${esc(p.name)}<button data-kick="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">×</button></span>`).join('') || '<p class="tip">Waiting for players to join…</p>';
+    el.querySelectorAll('[data-kick]').forEach(b => b.onclick = () => net.remove(`${P}/players/${b.dataset.kick}`));
+    if ($('#pc')) $('#pc').textContent = ps.length;
+    if ($('#start')) $('#start').disabled = !ps.length;
+    if ($('#lock')) $('#lock').textContent = g.locked ? 'Unlock joining' : 'Lock joining';
+  };
+  const board = () => {
+    chips();
+    const b = $('#board'); if (!b) return;
+    const rs = ranked(g);
+    if (g.state === 'end') {b.innerHTML = podium(g, rs); return;}
+    if (g.mode === 'tug') {
+      /* late joiners go to the smaller team */
+      const t = teamTotals(g), un = rs.filter(p => !p.team);
+      if (un.length) {let rn = t.rn, bn = t.bn; const up = {}; un.forEach(p => {const tm = rn <= bn ? 'red' : 'blue'; tm === 'red' ? rn++ : bn++; up[`players/${p.id}/team`] = tm;}); net.update(P, up);}
+      if (Math.abs(t.red - t.blue) >= t.goal) return finish(t.red > t.blue ? 'red' : 'blue');
+      b.innerHTML = tugBoard(g, rs, t);
+    } else if (g.mode === 'tower') b.innerHTML = towerBoard(rs);
+    else b.innerHTML = listBoard(g, rs);
+  };
+  const tick = () => {
+    if (!g || g.state !== 'play') return;
+    const left = (g.endsAt - net.now()) / 1000;
+    if ($('#tl')) $('#tl').textContent = mmss(left);
+    if (left <= 0) finish();
+  };
+  const start = async () => {
+    const up = {state: 'play', endsAt: net.now() + g.mins * 60000, feed: null, winner: null};
+    if (g.mode === 'tug') shuffle(ranked(g)).forEach((p, i) => up[`players/${p.id}/team`] = i % 2 ? 'blue' : 'red');
+    await net.update(P, up);
+  };
+  let ending = false;
+  const finish = async win => {
+    if (ending || !g || g.state !== 'play') return; ending = true;
+    if (g.mode === 'tug' && !win) {const t = teamTotals(g); win = t.red === t.blue ? 'tie' : t.red > t.blue ? 'red' : 'blue';}
+    await net.update(P, {state: 'end', winner: win || null}); ending = false;
+  };
+  const again = async () => {
+    const up = {state: 'lobby', feed: null, winner: null, endsAt: null};
+    Object.keys(g.players || {}).forEach(id => Object.assign(up, {[`players/${id}/score`]: 0, [`players/${id}/correct`]: 0, [`players/${id}/wrong`]: 0, [`players/${id}/streak`]: 0, [`players/${id}/team`]: null}));
+    await net.update(P, up);
+  };
+  const closeGame = async () => {await net.remove(P); location.hash = 'host';};
+  LV.offs.push(net.listen(P, v => {g = v; sched();}));
+  LV.ivs.push(setInterval(tick, 250));
+}
+
+const listBoard = (g, rs) => {
+  const top = rs.slice(0, 12), max = Math.max(1, ...top.map(p => p.score)), unit = LIVE[g.mode].unit;
+  const rows = top.map((p, i) => `<div class="lrow"><span class="rk">${i + 1}</span><span class="nm">${esc(p.name)}</span><span class="lbar"><i style="width:${Math.max(2, p.score / max * 100)}%;background:hsl(${hue(p.name)} 70% 50%)"></i></span><b>${fmtN(p.score)}</b></div>`).join('');
+  const more = rs.length > 12 ? `<p class="tip">+ ${rs.length - 12} more players</p>` : '';
+  if (g.mode !== 'dig') return `<div class="lead">${rows || '<p class="tip">No answers yet…</p>'}${more}</div>`;
+  const feed = Object.values(g.feed || {}).sort((a, b) => b.t - a.t).slice(0, 7);
+  return `<div class="digbox"><div class="lead"><div class="label">Coins</div>${rows}${more}</div><div class="feed"><div class="label">Treasure news</div>${feed.map(f => `<p>${esc(f.msg)}</p>`).join('') || '<p class="tip">Nothing yet…</p>'}</div></div>`;
+};
+const towerBoard = rs => {
+  const top = rs.slice(0, 12), max = Math.max(12, ...top.map(p => p.score));
+  return `<div class="towers" style="--bh:${Math.max(4, Math.min(24, Math.floor(360 / max) - 2))}px">${top.map(p => `<div class="tw"><b>${p.score}</b><div class="stack">${'<i></i>'.repeat(p.score)}</div><span style="--c:hsl(${hue(p.name)} 65% 50%)">${esc(p.name)}</span></div>`).join('') || '<p class="tip">No blocks yet…</p>'}</div>
+    ${rs.length > 12 ? `<p class="tip">Showing the 12 tallest towers of ${rs.length}.</p>` : ''}`;
+};
+const tugBoard = (g, rs, t) => {
+  const pos = Math.max(-1, Math.min(1, (t.blue - t.red) / t.goal));
+  const names = tm => rs.filter(p => p.team === tm).map(p => esc(p.name)).join(' · ') || 'No players yet';
+  return `<div class="tug"><div class="teams"><div class="tm red"><b>${fmtN(t.red)}</b> Red team pulls</div><div class="tm blue"><b>${fmtN(t.blue)}</b> Blue team pulls</div></div>
+    <div class="rope"><span class="line l"></span><span class="line r"></span><span class="mid"></span><span class="knot" style="left:${50 + pos * 42}%"></span></div>
+    <p class="tip">First team to get ${t.goal} pulls ahead wins, or whoever is ahead when time runs out.</p>
+    <div class="teams"><p class="tm red small">${names('red')}</p><p class="tm blue small">${names('blue')}</p></div></div>`;
+};
+const podium = (g, rs) => {
+  const unit = LIVE[g.mode].unit;
+  if (g.mode === 'tug') {
+    const t = teamTotals(g);
+    return `<div class="q center wide"><h2>${g.winner === 'tie' ? "It's a tie!" : g.winner === 'red' ? 'Red team wins!' : 'Blue team wins!'}</h2>
+      <p class="big2"><span class="redt">${fmtN(t.red)}</span> to <span class="bluet">${fmtN(t.blue)}</span></p>
+      <p>Top pullers: ${rs.slice(0, 5).map(p => `${esc(p.name)} (${p.score})`).join(', ')}</p></div>`;
+  }
+  const [a, b, c] = rs, step = (p, n, cls) => p ? `<div class="pod ${cls}"><span class="pn">${esc(p.name)}</span><span class="ps">${fmtN(p.score)} ${unit}</span><div class="pb">${n}</div></div>` : '<div class="pod"></div>';
+  return `<div class="q center wide"><h2>Winners</h2><div class="podium">${step(b, 2, 'p2')}${step(a, 1, 'p1')}${step(c, 3, 'p3')}</div>
+    ${rs.length > 3 ? `<ol class="rest" start="4">${rs.slice(3).map(p => `<li>${esc(p.name)} · ${fmtN(p.score)}</li>`).join('')}</ol>` : ''}</div>`;
+};
+
+/* ----- Student: join ----- */
+async function joinPage(pre) {
+  const box = livePage('Join a live game', 'Type the code from the board and your first name.', 'Back');
+  if (!liveReady()) return notReady(box);
+  const s = sess.get();
+  box.innerHTML = `<form class="q" id="jf" style="max-width:480px"><p><label class="label" for="jc">Game code</label><input id="jc" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" class="ansin" value="${esc(pre || '')}"></p>
+    <p><label class="label" for="jn">Your first name</label><input id="jn" type="text" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" class="ansin"></p>
+    <div id="err"></div><div class="bar"><button class="primary" id="jb">Join game</button></div></form>
+    ${s ? `<p class="tip">Were you just playing? <a href="#play">Go back to game ${esc(s.code)}</a></p>` : ''}`;
+  (pre ? $('#jn') : $('#jc')).focus();
+  $('#jf').onsubmit = async e => {
+    e.preventDefault();
+    const err = m => {$('#err').innerHTML = `<div class="fb bad">${esc(m)}</div>`; $('#jb').disabled = false;};
+    const code = $('#jc').value.replace(/\D/g, ''), raw = $('#jn').value;
+    if (code.length !== 6) return err('The game code has 6 numbers.');
+    const prob = nameProblem(raw); if (prob) return err(prob);
+    const name = cleanName(raw);
+    $('#jb').disabled = true;
+    let net; try {net = await getNet();} catch (x) {return err("Can't connect. Check the internet and try again.");}
+    const g = await net.get('games/' + code).catch(() => null);
+    if (!g) return err('No game has that code. Check the board.');
+    if (g.state === 'end') return err('That game has finished.');
+    if (g.locked) return err('Your teacher has locked this game.');
+    if (Object.values(g.players || {}).some(p => (p.name || '').toLowerCase() === name.toLowerCase())) return err('Someone already has that name. Add the first letter of your last name.');
+    const pid = 'p' + Date.now().toString(36) + rnd(1e6).toString(36);
+    await net.set(`games/${code}/players/${pid}`, {name, score: 0, correct: 0, wrong: 0, streak: 0, joined: net.now()});
+    sess.set({code, pid}); location.hash = 'play';
+  };
+}
+
+/* ----- Student: play ----- */
+async function playGame() {
+  const s = sess.get();
+  const box = livePage('Live game', '', 'Leave');
+  if (!s) {location.hash = 'join'; return;}
+  if (!liveReady()) return notReady(box);
+  let net; try {net = await getNet();} catch (e) {return netFail(box);}
+  const P = 'games/' + s.code, me = s.pid;
+  let g = null, shown = '', playing = false, deck = [], streak = 0;
+  const set = () => SETS.find(x => x.id === g.set) || SETS[0];
+  const mine = () => (g && g.players && g.players[me]) || null;
+  const gone = msg => {playing = false; liveStop(); sess.set(null); $('#lt').textContent = 'Live game'; box.innerHTML = `<div class="q center"><h2>${msg}</h2><div class="bar"><a class="btnlink" href="#join">Join a game</a></div></div>`;};
+  const hud = () => {
+    const p = mine(); if (!p || !$('#ph')) return;
+    const m = LIVE[g.mode] || LIVE.race, rs = ranked(g), rank = rs.findIndex(x => x.id === me) + 1;
+    let extra = '';
+    if (g.mode === 'tug') {const t = teamTotals(g); extra = `<span class="teamtag ${p.team || ''}">${p.team ? (p.team === 'red' ? 'Red' : 'Blue') + ' team' : 'Picking teams…'}</span><span>Red ${fmtN(t.red)} · Blue ${fmtN(t.blue)}</span>`;}
+    else extra = `<span>${ord(rank)} of ${rs.length}</span>`;
+    $('#ph').innerHTML = `<span><b>${fmtN(p.score)}</b> ${m.unit}</span>${extra}<span>Time <b id="ptl">${g.endsAt ? mmss((g.endsAt - net.now()) / 1000) : '–'}</b></span>`;
+  };
+  const layout = () => {
+    const p = mine(), m = LIVE[g.mode] || LIVE.race;
+    $('#lt').textContent = m.name; $('#ls').textContent = `${p.name} · ${set().title}`;
+    if (g.state === 'lobby') {
+      playing = false;
+      box.innerHTML = `<div class="q center"><h2>You're in, ${esc(p.name)}!</h2><p>Look at the board. The game starts when your teacher presses Start.</p><p class="label">${esc(m.blurb)}</p></div>`;
+    } else if (g.state === 'play') {
+      box.innerHTML = `<div class="hud" id="ph"></div><div id="pq"></div>`;
+      hud(); if (!playing) {playing = true; ask();}
+    } else {
+      playing = false;
+      const rs = ranked(g), rank = rs.findIndex(x => x.id === me) + 1;
+      let msg;
+      if (g.mode === 'tug') msg = g.winner === 'tie' ? "It's a tie!" : (g.winner === p.team ? 'Your team won!' : `${g.winner === 'red' ? 'Red' : 'Blue'} team won. Great pulling!`);
+      else msg = rank === 1 ? 'You won!' : `You came ${ord(rank)} of ${rs.length}`;
+      box.innerHTML = `<div class="q center"><h2>${msg}</h2><div class="big">${fmtN(p.score)}</div><p>${LIVE[g.mode].unit} · ${p.correct || 0} right, ${p.wrong || 0} wrong</p><p class="tip">Your teacher may start another round. Stay on this page.</p></div>`;
+    }
+  };
+  const addScore = d => net.tx(`${P}/players/${me}/score`, v => Math.max(0, (v || 0) + d));
+  const counts = ok => net.update(`${P}/players/${me}`, {correct: (mine()?.correct || 0) + (ok ? 1 : 0), wrong: (mine()?.wrong || 0) + (ok ? 0 : 1), streak});
+  const ask = () => {
+    if (!playing || !g || g.state !== 'play' || !$('#pq')) return;
+    const st = set(); if (!deck.length) deck = shuffle(keys(st.cards.length));
+    const k = deck.pop(), right = A(st, k, 'learn'), opts = shuffle([right, ...wrongs(st, k, 'learn')]), t0 = performance.now();
+    $('#pq').innerHTML = `<div class="prompt center live-q">${esc(Q(st, k, 'learn'))}${st.math ? ' = ?' : ''}</div>
+      <div class="lopts">${opts.map((v, i) => `<button class="lopt c${i}" data-i="${i}">${esc(v)}</button>`).join('')}</div><div id="lfb"></div>`;
+    let done = false;
+    $('#pq').querySelectorAll('.lopt').forEach(b => b.onclick = async () => {
+      if (done) return; done = true;
+      const ok = opts[+b.dataset.i] === right, secs = (performance.now() - t0) / 1000;
+      $('#pq').querySelectorAll('.lopt').forEach(x => {x.disabled = true; if (opts[+x.dataset.i] === right) x.classList.add('isright'); else if (x === b) x.classList.add('iswrong');});
+      streak = ok ? streak + 1 : 0; counts(ok);
+      const fb = (txt, good) => {$('#lfb').innerHTML = `<div class="fb ${good ? 'good' : 'bad'} center">${txt}</div>`;};
+      if (!ok) {
+        if (g.mode === 'tower') {addScore(-1); fb(`The answer is ${esc(right)}. Your tower lost a block!`, false);}
+        else fb(`The answer is ${esc(right)}.`, false);
+        return setTimeout(ask, 1600);
+      }
+      if (g.mode === 'race') {const pts = 100 + Math.round(100 * Math.max(0, 1 - secs / 10)) + Math.min(50, (streak - 1) * 10); addScore(pts); fb(`+${pts} points${streak > 2 ? ` · ${streak} in a row!` : ''}`, true);}
+      else if (g.mode === 'tug') {addScore(1); fb('Pull! +1 for your team', true);}
+      else if (g.mode === 'tower') {const d = streak % 3 === 0 ? 2 : 1; addScore(d); fb(d > 1 ? 'Bonus! +2 blocks for 3 in a row' : '+1 block', true);}
+      else return setTimeout(chests, 500);
+      setTimeout(ask, 800);
+    });
+  };
+  /* Treasure dig */
+  const roll = () => {
+    const r = Math.random(), others = ranked(g).filter(p => p.id !== me && p.score > 0);
+    if (r < .35) return {t: 'add', n: 10 + rnd(21)};
+    if (r < .55) return {t: 'add', n: 40 + rnd(41)};
+    if (r < .63) return {t: 'double'};
+    if (r < .73) return {t: 'pct'};
+    if (r < .85) return g.swipe && others.length ? {t: 'swipe'} : {t: 'add', n: 20 + rnd(21)};
+    if (r < .95) return {t: 'lose'};
+    return {t: 'none'};
+  };
+  const chests = () => {
+    if (!playing || !$('#pq')) return;
+    $('#pq').innerHTML = `<div class="prompt center">Correct! Pick a treasure chest</div><div class="chests">${[0, 1, 2].map(i => `<button class="chest" data-i="${i}" aria-label="Chest ${i + 1}"><span class="lid"></span><span class="box"></span></button>`).join('')}</div><div id="lfb"></div>`;
+    let picked = false;
+    $('#pq').querySelectorAll('.chest').forEach(b => b.onclick = async () => {
+      if (picked) return; picked = true; b.classList.add('opened');
+      const o = roll(), name = mine().name, say2 = (txt, good = true) => {$('#lfb').innerHTML = `<div class="fb ${good ? 'good' : 'bad'} center">${txt}</div>`;};
+      if (o.t === 'add') {addScore(o.n); say2(`+${o.n} coins!`);}
+      else if (o.t === 'double') {net.tx(`${P}/players/${me}/score`, v => (v || 0) < 10 ? (v || 0) + 20 : (v || 0) * 2); say2('Double coins!'); net.push(P + '/feed', {t: net.now(), msg: `${name} found DOUBLE coins!`});}
+      else if (o.t === 'pct') {net.tx(`${P}/players/${me}/score`, v => (v || 0) + Math.max(15, Math.round((v || 0) * .25))); say2('+25% more coins!');}
+      else if (o.t === 'lose') {net.tx(`${P}/players/${me}/score`, v => Math.floor((v || 0) * .85)); say2('Oh no! A sneaky crab took 15% of your coins.', false);}
+      else if (o.t === 'none') say2('This chest was empty. Better luck next time!', false);
+      else return setTimeout(swipe, 600);
+      setTimeout(ask, 1300);
+    });
+  };
+  const swipe = () => {
+    if (!playing || !$('#pq')) return;
+    const others = ranked(g).filter(p => p.id !== me && p.score > 0).slice(0, 8);
+    if (!others.length) {addScore(25); $('#pq').innerHTML = '<div class="fb good center">+25 coins!</div>'; return setTimeout(ask, 1000);}
+    $('#pq').innerHTML = `<div class="prompt center">Swipe! Choose a classmate to take 20% of their coins</div><div class="swipes">${others.map(p => `<button data-id="${esc(p.id)}">${esc(p.name)}<span>${fmtN(p.score)} coins</span></button>`).join('')}</div>`;
+    let used = false;
+    $('#pq').querySelectorAll('[data-id]').forEach(b => b.onclick = async () => {
+      if (used) return; used = true;
+      const tid = b.dataset.id, tname = (g.players[tid] || {}).name || 'someone'; let taken = 0;
+      await net.tx(`${P}/players/${tid}/score`, v => {v = v || 0; taken = Math.min(v, Math.max(1, Math.floor(v * .2))); return v - taken;});
+      if (taken) {addScore(taken); net.push(P + '/feed', {t: net.now(), msg: `${mine().name} swiped ${taken} coins from ${tname}!`});}
+      $('#pq').innerHTML = `<div class="fb good center">You swiped ${taken} coins from ${esc(tname)}!</div>`;
+      setTimeout(ask, 1300);
+    });
+  };
+  let first = true;
+  LV.offs.push(net.listen(P, v => {
+    g = v;
+    if (!g) return gone('This game has ended.');
+    if (!mine()) return gone(first ? 'That game spot is no longer available.' : 'You were removed from the game.');
+    first = false;
+    if (shown !== g.state) {shown = g.state; layout();} else hud();
+  }));
+  LV.ivs.push(setInterval(() => {if (g && g.state === 'play' && $('#ptl')) $('#ptl').textContent = mmss((g.endsAt - net.now()) / 1000);}, 500));
+}
+
+/* ===== routing: #set-id, #set-id--mode, #host, #live-code, #join, #play ===== */
 function route() {
-  const [id, m] = location.hash.slice(1).split('--');
+  const h = location.hash.slice(1), [id, m] = h.split('--');
+  liveStop();
+  let x;
+  if (id === 'host') {cur = null; clear(); hostSetup(m); window.scrollTo(0, 0); return;}
+  if ((x = h.match(/^live-(\d{6})$/))) {cur = null; clear(); hostGame(x[1]); window.scrollTo(0, 0); return;}
+  if ((x = h.match(/^join(?:-(\d{6}))?$/))) {cur = null; clear(); joinPage(x[1]); window.scrollTo(0, 0); return;}
+  if ((x = h.match(/^f-([a-z0-9-]+)$/))) {liveStop(); folderPage(x[1]); window.scrollTo(0, 0); return;}
+  if (h === 'play') {cur = null; clear(); playGame(); window.scrollTo(0, 0); return;}
   const set = SETS.find(s => s.id === id);
   if (!set) {home(); window.scrollTo(0, 0); return;}
   S.mode = MODES.some(x => x[0] === m) ? m : 'cards';
