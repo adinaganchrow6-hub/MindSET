@@ -313,6 +313,7 @@ h3{font-size:22px}
 .ball{transition:left .5s ease-out,top .5s ease-out}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .vlist{max-height:480px;overflow:auto}.recording{background:#d62839!important;border-color:#d62839!important;color:#fff!important}
+.setrow{display:flex;gap:8px;margin-top:8px;align-items:center}.setrow select{flex:1}.setrow button{flex:none}
 </style>
 </head>
 <body>
@@ -764,7 +765,24 @@ const grade = (typed, ans) => {
   return 'no';
 };
 const canSay = 'speechSynthesis' in window;
-const say = (t, l) => {try {speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/×/g, ' times ')); if (l) u.lang = l; speechSynthesis.speak(u);} catch (e) {}};
+/* pick the clearest voice the device has: natural / premium voices first */
+const GOOD_VOICES = [/natural/i, /premium|enhanced/i, /^Google US English/i, /Samantha/i, /Ava/i, /Allison/i, /Jenny|Aria|Michelle/i, /Google UK English Female/i, /Karen|Moira|Tessa/i];
+let VOICES = [];
+const loadVoices = () => {try {VOICES = speechSynthesis.getVoices() || [];} catch (e) {}};
+if (canSay) {loadVoices(); try {speechSynthesis.addEventListener('voiceschanged', loadVoices);} catch (e) {}}
+const bestVoice = l => {
+  const lang = (l || 'en-US').toLowerCase(), base = lang.split('-')[0];
+  const same = VOICES.filter(v => v.lang && v.lang.toLowerCase().replace('_', '-') === lang), near = VOICES.filter(v => v.lang && v.lang.toLowerCase().startsWith(base));
+  for (const pool of [same, near]) for (const re of GOOD_VOICES) {const v = pool.find(v => re.test(v.name) && !/novelty|whisper|bad news|bells|zarvox|trinoids|jester|organ|bubbles|cellos|albert|fred/i.test(v.name)); if (v) return v;}
+  return same.find(v => v.localService) || same[0] || near[0] || null;
+};
+const say = (t, l) => {try {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(String(t).replace(/×/g, ' times ')), lang = l || 'en-US', v = bestVoice(lang);
+  u.lang = lang; if (v) u.voice = v; u.rate = String(t).length < 25 ? 0.75 : 0.88; u.pitch = 1; u.volume = 1;
+  /* Chrome sometimes drops speech right after cancel(); a short pause fixes it */
+  setTimeout(() => speechSynthesis.speak(u), 60);
+} catch (e) {}};
 const mmss = s => {s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');};
 
 const app = $('#app');
@@ -851,7 +869,7 @@ function setPage(set) {
   const btn = ([k, l]) => `<button data-m="${k}">${l}</button>`;
   app.innerHTML = `<header class="band slim"><div class="wrap"><a class="brand" href="#" aria-label="MindSET home">${LOGO}</a><a class="homelink" href="#f-${folderOf(set).id}">${esc(folderOf(set).title)}${set.group ? ' · ' + esc(set.group) : ''}</a><h1>${esc(set.title)}</h1>
   <p>${set.cards.length} ${set.math ? 'facts' : set.spell || set.vocab ? 'words' : 'cards'}${set.subject ? ' · ' + esc(set.subject) : ''}</p>
-  <nav class="modes" aria-label="Ways to practice"><span class="grp">Practice</span>${practiceModes(set).map(btn).join('')}<button data-m="games" class="gamesbtn">Games</button><a class="btnlink ghost" href="#join">Join a live game</a></nav></div></header>
+  <nav class="modes" aria-label="Ways to practice"><span class="grp">Practice</span>${practiceModes(set).map(btn).join('')}<button data-m="games" class="gamesbtn">Games</button></nav></div></header>
   <main class="wrap"><section id="stage" class="stage" aria-live="polite"></section></main>${foot()}`;
   app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
     const h = set.id + (b.dataset.m === 'cards' ? '' : '--' + b.dataset.m);
@@ -1310,6 +1328,22 @@ const LIVE = {
 };
 const QT = 20; /* seconds per Quiz show question */
 const SHAPES = ['▲', '◆', '●', '■'];
+/* a live game can use several sets at once: g.set = "id1,id2" */
+const MERGED = {};
+const liveSet = ids => {
+  const list = String(ids || '').split(',').map(id => SETS.find(s => s.id === id)).filter(Boolean);
+  if (!list.length) return SETS[0];
+  if (list.length === 1) return list[0];
+  const key = list.map(s => s.id).join(',');
+  if (MERGED[key]) return MERGED[key];
+  const all = f => list.every(s => s[f]);
+  const m = {id: list.map(s => s.id).join('+'), title: list.map(s => s.title + (s.group ? ' (' + s.group + ')' : '')).join(' + '), folder: list[0].folder, group: '',
+    cards: list.flatMap(s => s.cards), math: all('math'), spell: all('spell'), vocab: all('vocab'), homo: all('homo'), lang: list[0].lang};
+  if (m.vocab) m.ctx = list.flatMap(s => s.ctx);
+  if (m.spell) m.challenge = list.flatMap(s => s.challenge || []);
+  if (!m.vocab && list.some(s => s.vocab)) m.vocab = false;
+  return MERGED[key] = m;
+};
 const liveReady = () => !!window.FB_EMU || !!FIREBASE.databaseURL;
 let LV = {offs: [], ivs: []};
 const liveStop = () => {LV.offs.forEach(f => f()); LV.ivs.forEach(clearInterval); LV = {offs: [], ivs: []};};
@@ -1431,6 +1465,7 @@ document.addEventListener('submit', async e => {
   }
 });
 /* ----- Teacher page (#teach): sign in, manage teachers, create a game ----- */
+const setSelect = (id, sel) => `<select class="hsel"${id ? ` id="${id}"` : ''}>${usedFolders().map(f => `<optgroup label="${esc(f.title)}">${SETS.filter(s => folderOf(s).id === f.id).map(s => `<option value="${esc(s.id)}"${s.id === sel ? ' selected' : ''}>${esc(s.title)}${s.group ? ' · ' + esc(s.group) : ''}</option>`).join('')}</optgroup>`).join('')}</select>`;
 async function teachPage(pre) {
   const box = livePage('For teachers', 'Live games, flashcard sets and teacher accounts.');
   if (!liveReady()) return notReady(box);
@@ -1486,20 +1521,28 @@ async function teachPage(pre) {
   }
   const preSet = SETS.some(s => s.id === pre) ? pre : SETS[0].id;
   box.innerHTML = `${who}<form class="q wide" id="hs"><h2>Start a live game</h2>
-    <p><label class="label" for="hset">Questions from</label><select id="hset">${usedFolders().map(f => `<optgroup label="${esc(f.title)}">${SETS.filter(s => folderOf(s).id === f.id).map(s => `<option value="${esc(s.id)}"${s.id === preSet ? ' selected' : ''}>${esc(s.title)}</option>`).join('')}</optgroup>`).join('')}</select></p>
+    <div id="hsets"><label class="label" for="hset">Questions from</label>${setSelect('hset', preSet)}</div>
+    <div class="bar left" style="margin:8px 0 18px"><button type="button" id="addset">+ Add another set</button></div>
     <fieldset><legend class="label">Game</legend><div class="modegrid">${Object.entries(LIVE).map(([k, m], i) => `<label class="modecard"><input type="radio" name="hm" value="${k}"${i === 0 ? ' checked' : ''}><b>${m.name}</b><span>${m.blurb}</span></label>`).join('')}</div></fieldset>
     <p><label class="label" for="hnq">Quiz show: number of questions</label><select id="hnq">${[5, 10, 15, 20].map(n => `<option value="${n}"${n === 10 ? ' selected' : ''}>${n} questions</option>`).join('')}</select></p>
     <p><label class="label" for="hmin">Other games: game length</label><select id="hmin">${[3, 5, 8, 10].map(m => `<option value="${m}"${m === 5 ? ' selected' : ''}>${m} minutes</option>`).join('')}</select></p>
     <label class="chk"><input type="checkbox" id="hsw" checked> Treasure dig: let students swipe coins from classmates</label>
     <div id="err"></div><div class="bar left"><button class="primary" id="mk">Create game</button></div></form>${ownerPanel()}`;
   bindOut(); bindOwner();
+  $('#addset').onclick = () => {
+    if (box.querySelectorAll('.hsel').length >= 6) return;
+    const row = document.createElement('div'); row.className = 'setrow';
+    row.innerHTML = setSelect('', '') + '<button type="button" aria-label="Remove this set">✕</button>';
+    row.querySelector('button').onclick = () => row.remove();
+    $('#hsets').appendChild(row); row.querySelector('select').focus();
+  };
   setsPanel(net, me, box); voicePanel(net, me, box); if (me.owner) foldersPanel(net, box);
   $('#hs').onsubmit = async e => {
     e.preventDefault(); $('#mk').disabled = true;
     try {
       let code;
       for (let i = 0; i < 10; i++) {code = String(100000 + rnd(900000)); if (!(await net.get('games/' + code))) break;}
-      await net.set('games/' + code, {v: 2, host: me.user.uid, set: $('#hset').value, mode: (box.querySelector('input[name=hm]:checked') || {}).value || 'race', mins: +$('#hmin').value, nq: +$('#hnq').value, swipe: $('#hsw').checked, state: 'lobby', created: net.now()});
+      await net.set('games/' + code, {v: 2, host: me.user.uid, set: [...new Set([...box.querySelectorAll('.hsel')].map(x => x.value))].join(','), mode: (box.querySelector('input[name=hm]:checked') || {}).value || 'race', mins: +$('#hmin').value, nq: +$('#hnq').value, swipe: $('#hsw').checked, state: 'lobby', created: net.now()});
       location.hash = 'live-' + code;
     } catch (err) {$('#err').innerHTML = '<div class="fb bad">Could not create the game. Check that your account is on the teacher list and try again.</div>'; $('#mk').disabled = false;}
   };
@@ -1516,7 +1559,7 @@ async function hostGame(code) {
   if (!first) {box.innerHTML = `<div class="q"><h2>This game is closed</h2><div class="bar left"><a class="btnlink" href="#teach">Teacher page</a></div></div>`; return;}
   if (!u || u.uid !== first.host) {box.innerHTML = `<div class="q"><h2>Only the teacher who made this game can run it</h2><p>Students: join with the code instead.</p><div class="bar left"><a class="btnlink" href="#join-${code}">Join game ${code}</a><a class="btnlink" href="#teach">Teacher page</a></div></div>`; return;}
   let g = null, shown = '', pending = false;
-  const set = () => SETS.find(s => s.id === g.set) || SETS[0];
+  const set = () => liveSet(g.set);
   const draw = () => {
     pending = false;
     if (!g) {$('#lt').textContent = 'Game closed'; $('#ls').textContent = ''; box.innerHTML = `<div class="q"><h2>This game is closed</h2><div class="bar left"><a class="btnlink" href="#teach">Start a new game</a></div></div>`; return;}
@@ -1543,7 +1586,7 @@ async function hostGame(code) {
         <div id="wait"></div><div id="board"></div><details class="manage"><summary>Manage players</summary><div class="chips" id="chips"></div></details>`;
       $('#stop').onclick = () => finish();
     } else {
-      box.innerHTML = `<div id="board"></div><div class="bar"><button class="primary" id="again">Play again</button><a class="btnlink" href="#teach--${esc(g.set)}">New game</a><button id="close">Close game</button></div>`;
+      box.innerHTML = `<div id="board"></div><div class="bar"><button class="primary" id="again">Play again</button><a class="btnlink" href="#teach--${esc(String(g.set).split(',')[0])}">New game</a><button id="close">Close game</button></div>`;
       $('#again').onclick = again; $('#close').onclick = closeGame;
     }
     if ($('#lock')) $('#lock').onclick = () => net.update(P, {locked: !g.locked});
@@ -1751,7 +1794,7 @@ async function playGame() {
   await loadRemote();
   const P = 'games/' + s.code, me = u.uid;
   let g = null, shown = '', playing = false, deck = [], streak = 0;
-  const set = () => SETS.find(x => x.id === g.set) || SETS[0];
+  const set = () => liveSet(g.set);
   const mine = () => (g && g.players && g.players[me]) || null;
   const gone = msg => {playing = false; liveStop(); sess.set(null); $('#lt').textContent = 'Live game'; $('#ls').textContent = ''; box.innerHTML = `<div class="q center"><h2>${msg}</h2><div class="bar"><a class="btnlink" href="#join">Join a game</a></div></div>`;};
   const hud = () => {
@@ -1953,9 +1996,9 @@ function voicePanel(net, me, box) {
       const err = m => {$('#verr').innerHTML = `<div class="fb bad">${m}</div>`;};
       if (rec) {if (rec.btn === b) rec.stop(); return;}
       let stream;
-      try {stream = await navigator.mediaDevices.getUserMedia({audio: true});}
+      try {stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}});}
       catch (e) {return err('The microphone is blocked. Click the lock icon next to the web address, allow the microphone, and try again.');}
-      let mr; try {mr = new MediaRecorder(stream, {audioBitsPerSecond: 32000});} catch (e) {mr = new MediaRecorder(stream);}
+      let mr; try {mr = new MediaRecorder(stream, {audioBitsPerSecond: 64000});} catch (e) {mr = new MediaRecorder(stream);}
       const chunks = [], w = b.dataset.rec;
       let to;
       rec = {btn: b, stop: () => {clearTimeout(to); if (mr.state !== 'inactive') mr.stop();}};
